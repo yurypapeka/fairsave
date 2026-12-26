@@ -1,0 +1,45 @@
+{
+  "name": "fairsave",
+  "private": true,
+  "version": "0.1.0",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "build:mac": "APPLE_SIGNING_IDENTITY='FairSave Code Signing' RUSTFLAGS=\"--remap-path-prefix=$HOME=~\" tauri build --bundles app,dmg",
+    "test": "vitest run",
+    "lint": "oxlint",
+    "format": "prettier --write . && cd src-tauri && cargo fmt",
+    "knip": "knip",
+    "check": "tsc && oxlint && prettier --check . && knip && vitest run && cd src-tauri && cargo fmt --check"
+  },
+  "dependencies": {
+    "@mantine/core": "^9.8.3",
+    "@mantine/hooks": "^9.8.3",
+    "@tabler/icons-react": "^3.55.0",
+    "@tauri-apps/api": "~2.13.0",
+    "@tauri-apps/plugin-clipboard-manager": "~2.5.0",
+    "@tauri-apps/plugin-dialog": "~2.9.0",
+    "@tauri-apps/plugin-opener": "~2.7.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "~2.13.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "knip": "^6.56.0",
+    "oxlint": "^1.98.0",
+    "postcss": "^8.5.34",
+    "postcss-preset-mantine": "^1.18.0",
+    "postcss-simple-vars": "^7.0.1",
+    "prettier": "^3.10.3",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

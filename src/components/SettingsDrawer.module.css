@@ -1,0 +1,138 @@
+.content {
+  background: var(--fs-bg);
+}
+
+.header {
+  background: var(--fs-bg);
+  padding: 12px var(--fs-gutter) 8px 8px;
+  min-height: 0;
+  box-shadow: 0 1px 0 transparent;
+  transition: box-shadow 150ms ease;
+}
+
+/* Под заголовок уехало содержимое — черта, как под полем ссылки в окне */
+.content[data-scrolled] .header {
+  box-shadow: 0 1px 0 var(--fs-border);
+}
+
+/* На Mac сверху «светофоры»: заголовок листа — в 11 px под ними */
+[data-os="mac"] .header {
+  padding-top: calc(var(--fs-lights-bottom) + 11px);
+}
+
+.dragStrip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--fs-titlebar);
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.back {
+  color: var(--fs-text);
+}
+
+.title {
+  font-size: var(--fs-fz-headline);
+  font-weight: 600;
+  outline: none;
+}
+
+.body {
+  padding: 8px var(--fs-gutter) 28px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Заголовок раздела — заметнее содержимого: кегль текста, полужирный, основной цвет.
+   Разделы разделяет воздух сверху (Stack 28) */
+.heading {
+  margin: 0;
+  font-size: var(--fs-fz-body);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--fs-text);
+}
+
+.optLabel {
+  font-size: var(--fs-fz-body);
+  color: var(--fs-text);
+}
+
+/* ⓘ после подписи — тот же значок, что у строк VIDEO и AUDIO; сразу тусклый, а не бледный:
+   строк с наведением здесь нет */
+.info {
+  display: inline-flex;
+  vertical-align: -2px;
+  color: var(--fs-dim);
+  cursor: default;
+  transition: color 120ms ease;
+}
+
+.info:hover {
+  color: var(--fs-text);
+}
+
+/* В выбранном сегменте («Вырезать») текст белый на синем — значок с ним */
+:global(.mantine-SegmentedControl-label[data-active]) .info {
+  color: inherit;
+  opacity: 0.75;
+}
+
+:global(.mantine-SegmentedControl-label[data-active]) .info:hover {
+  opacity: 1;
+}
+
+/* «Проверить обновления» и «О программе» — группой внизу листа; итог проверки — справа в своей строке */
+.navGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.navValue {
+  display: flex;
+  align-items: center;
+  min-height: 16px;
+  font-size: var(--fs-fz-small);
+  color: var(--fs-dim);
+}
+
+.navValue[data-warning] {
+  color: var(--fs-warning);
+}
+
+.navRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+  margin: 0 -8px;
+  padding: 0 8px;
+  border-radius: var(--fs-row-radius);
+  font-size: var(--fs-fz-body);
+  color: var(--fs-text);
+}
+
+.navRow:hover:not(:disabled) {
+  background: var(--fs-hover);
+}
+
+/* Идёт проверка — строка не нажимается, но читается как обычно (не серым) */
+.navRow:disabled {
+  cursor: default;
+  color: var(--fs-text);
+}
+
+.navChevron {
+  color: var(--fs-dim);
+}

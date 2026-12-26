@@ -1,0 +1,27 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Список субтитров — во всю ширину колонки, как поле ссылки */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.select {
+  width: 100%;
+}
+
+/* Текст — на вертикали флажков VIDEO/AUDIO (8 px) */
+.sponsor,
+.description {
+  padding-left: 8px;
+}
+
+.description {
+  font-size: var(--fs-fz-caption);
+  color: var(--fs-dim);
+}

@@ -1,0 +1,2 @@
+location: https://github.com/yt-dlp/yt-dlp/releases/download/2026.08.19/SHA2-256SUMS
+location: https://release-assets.githubusercontent.com/github-production-release-asset/307260205/22fbf211-3b28-40f3-ab10-273f4fa6acd3?sp=r&sv=2018-11-09&sr=b

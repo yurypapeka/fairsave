@@ -1,0 +1,21 @@
+/* Подсказка — по наведению на всю левую секцию поля, а не на сами 16 px значка */
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  cursor: default;
+}
+
+.sites {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 2px 14px;
+  white-space: nowrap;
+}
+
+.more {
+  grid-column: 1 / -1;
+  color: var(--fs-dim);
+}

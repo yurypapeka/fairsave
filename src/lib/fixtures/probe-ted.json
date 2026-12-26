@@ -1,0 +1,1169 @@
+{
+  "status": "ok",
+  "media": {
+    "id": "iG9CE55wbtY",
+    "title": "Do schools kill creativity? | Sir Ken Robinson | TED",
+    "duration": 1203.0,
+    "extractor": "Youtube",
+    "webpage_url": "https://www.youtube.com/watch?v=iG9CE55wbtY",
+    "domain": "youtube.com",
+    "heatmap": [
+      {
+        "start": 0.0,
+        "end": 12.04,
+        "value": 0.6190058076484133
+      },
+      {
+        "start": 12.04,
+        "end": 24.08,
+        "value": 0.3836239089339132
+      },
+      {
+        "start": 24.08,
+        "end": 36.12,
+        "value": 0.672681751181289
+      },
+      {
+        "start": 36.12,
+        "end": 48.16,
+        "value": 0.714606242728702
+      },
+      {
+        "start": 48.16,
+        "end": 60.2,
+        "value": 0.6640784470858578
+      },
+      {
+        "start": 60.2,
+        "end": 72.24,
+        "value": 0.5053510224511494
+      },
+      {
+        "start": 72.24,
+        "end": 84.28,
+        "value": 0.5215494515756769
+      },
+      {
+        "start": 84.28,
+        "end": 96.32,
+        "value": 0.5049115992824564
+      },
+      {
+        "start": 96.32,
+        "end": 108.36,
+        "value": 0.3925593479869834
+      },
+      {
+        "start": 108.36,
+        "end": 120.4,
+        "value": 0.43754865107724333
+      },
+      {
+        "start": 120.4,
+        "end": 132.44,
+        "value": 0.4402570090012792
+      },
+      {
+        "start": 132.44,
+        "end": 144.48,
+        "value": 0.4562991457951054
+      },
+      {
+        "start": 144.48,
+        "end": 156.52,
+        "value": 0.4435792755709255
+      },
+      {
+        "start": 156.52,
+        "end": 168.56,
+        "value": 0.4499834831174572
+      },
+      {
+        "start": 168.56,
+        "end": 180.6,
+        "value": 0.4879010075701828
+      },
+      {
+        "start": 180.6,
+        "end": 192.64,
+        "value": 0.6722801814942397
+      },
+      {
+        "start": 192.64,
+        "end": 204.68,
+        "value": 0.7861751455653436
+      },
+      {
+        "start": 204.68,
+        "end": 216.72,
+        "value": 0.6755142333125751
+      },
+      {
+        "start": 216.72,
+        "end": 228.76,
+        "value": 0.5360886364214903
+      },
+      {
+        "start": 228.76,
+        "end": 240.8,
+        "value": 0.636065110042492
+      },
+      {
+        "start": 240.8,
+        "end": 252.84,
+        "value": 0.8341997696953095
+      },
+      {
+        "start": 252.84,
+        "end": 264.88,
+        "value": 0.7490991274845841
+      },
+      {
+        "start": 264.88,
+        "end": 276.92,
+        "value": 0.5338993700403044
+      },
+      {
+        "start": 276.92,
+        "end": 288.96,
+        "value": 0.4651362464913087
+      },
+      {
+        "start": 288.96,
+        "end": 301.0,
+        "value": 0.51785213476397
+      },
+      {
+        "start": 301.0,
+        "end": 313.04,
+        "value": 0.8103544971219984
+      },
+      {
+        "start": 313.04,
+        "end": 325.08,
+        "value": 0.7520256564442949
+      },
+      {
+        "start": 325.08,
+        "end": 337.12,
+        "value": 1.0
+      },
+      {
+        "start": 337.12,
+        "end": 349.16,
+        "value": 0.7240211958956556
+      },
+      {
+        "start": 349.16,
+        "end": 361.2,
+        "value": 0.7836783563255332
+      },
+      {
+        "start": 361.2,
+        "end": 373.24,
+        "value": 0.6993158570068592
+      },
+      {
+        "start": 373.24,
+        "end": 385.28,
+        "value": 0.615832864260716
+      },
+      {
+        "start": 385.28,
+        "end": 397.32,
+        "value": 0.5257061453293462
+      },
+      {
+        "start": 397.32,
+        "end": 409.36,
+        "value": 0.41175139329789434
+      },
+      {
+        "start": 409.36,
+        "end": 421.4,
+        "value": 0.3994783922276532
+      },
+      {
+        "start": 421.4,
+        "end": 433.44,
+        "value": 0.4345916779414044
+      },
+      {
+        "start": 433.44,
+        "end": 445.48,
+        "value": 0.3664052697915205
+      },
+      {
+        "start": 445.48,
+        "end": 457.52,
+        "value": 0.3064036133349013
+      },
+      {
+        "start": 457.52,
+        "end": 469.56,
+        "value": 0.27430525473082323
+      },
+      {
+        "start": 469.56,
+        "end": 481.6,
+        "value": 0.3555169652188859
+      },
+      {
+        "start": 481.6,
+        "end": 493.64,
+        "value": 0.3945461789367823
+      },
+      {
+        "start": 493.64,
+        "end": 505.68,
+        "value": 0.5280015628499476
+      },
+      {
+        "start": 505.68,
+        "end": 517.72,
+        "value": 0.4863339761333798
+      },
+      {
+        "start": 517.72,
+        "end": 529.76,
+        "value": 0.5036753456532722
+      },
+      {
+        "start": 529.76,
+        "end": 541.8,
+        "value": 0.5342107075908775
+      },
+      {
+        "start": 541.8,
+        "end": 553.84,
+        "value": 0.45586529794541425
+      },
+      {
+        "start": 553.84,
+        "end": 565.88,
+        "value": 0.3845302650690052
+      },
+      {
+        "start": 565.88,
+        "end": 577.92,
+        "value": 0.4008952201689806
+      },
+      {
+        "start": 577.92,
+        "end": 589.96,
+        "value": 0.3630331554684306
+      },
+      {
+        "start": 589.96,
+        "end": 602.0,
+        "value": 0.3982349493713351
+      },
+      {
+        "start": 602.0,
+        "end": 614.04,
+        "value": 0.4117477986843274
+      },
+      {
+        "start": 614.04,
+        "end": 626.08,
+        "value": 0.3550579183944959
+      },
+      {
+        "start": 626.08,
+        "end": 638.12,
+        "value": 0.4080066495949421
+      },
+      {
+        "start": 638.12,
+        "end": 650.16,
+        "value": 0.424834466211256
+      },
+      {
+        "start": 650.16,
+        "end": 662.2,
+        "value": 0.3967055513377941
+      },
+      {
+        "start": 662.2,
+        "end": 674.24,
+        "value": 0.41442230121731954
+      },
+      {
+        "start": 674.24,
+        "end": 686.28,
+        "value": 0.5856893152019069
+      },
+      {
+        "start": 686.28,
+        "end": 698.32,
+        "value": 0.6239288876864458
+      },
+      {
+        "start": 698.32,
+        "end": 710.36,
+        "value": 0.56677137751534
+      },
+      {
+        "start": 710.36,
+        "end": 722.4,
+        "value": 0.5777931229467146
+      },
+      {
+        "start": 722.4,
+        "end": 734.44,
+        "value": 0.6033258098315909
+      },
+      {
+        "start": 734.44,
+        "end": 746.48,
+        "value": 0.5760236193987943
+      },
+      {
+        "start": 746.48,
+        "end": 758.52,
+        "value": 0.5274500464255346
+      },
+      {
+        "start": 758.52,
+        "end": 770.56,
+        "value": 0.4424630746989309
+      },
+      {
+        "start": 770.56,
+        "end": 782.6,
+        "value": 0.5341586223738872
+      },
+      {
+        "start": 782.6,
+        "end": 794.64,
+        "value": 0.6231875903375907
+      },
+      {
+        "start": 794.64,
+        "end": 806.68,
+        "value": 0.6014687884472347
+      },
+      {
+        "start": 806.68,
+        "end": 818.72,
+        "value": 0.6345636619634205
+      },
+      {
+        "start": 818.72,
+        "end": 830.76,
+        "value": 0.7170344408728984
+      },
+      {
+        "start": 830.76,
+        "end": 842.8,
+        "value": 0.6179924934198398
+      },
+      {
+        "start": 842.8,
+        "end": 854.84,
+        "value": 0.489162350134875
+      },
+      {
+        "start": 854.84,
+        "end": 866.88,
+        "value": 0.3948574431278949
+      },
+      {
+        "start": 866.88,
+        "end": 878.92,
+        "value": 0.4750113101948303
+      },
+      {
+        "start": 878.92,
+        "end": 890.96,
+        "value": 0.7082969623241216
+      },
+      {
+        "start": 890.96,
+        "end": 903.0,
+        "value": 0.8765426302462377
+      },
+      {
+        "start": 903.0,
+        "end": 915.04,
+        "value": 0.6553413353343838
+      },
+      {
+        "start": 915.04,
+        "end": 927.08,
+        "value": 0.4635340758729024
+      },
+      {
+        "start": 927.08,
+        "end": 939.12,
+        "value": 0.39050003789016136
+      },
+      {
+        "start": 939.12,
+        "end": 951.16,
+        "value": 0.35017511270030527
+      },
+      {
+        "start": 951.16,
+        "end": 963.2,
+        "value": 0.3305318333475528
+      },
+      {
+        "start": 963.2,
+        "end": 975.24,
+        "value": 0.31066433080363015
+      },
+      {
+        "start": 975.24,
+        "end": 987.28,
+        "value": 0.28330114197938644
+      },
+      {
+        "start": 987.28,
+        "end": 999.32,
+        "value": 0.27430228367267095
+      },
+      {
+        "start": 999.32,
+        "end": 1011.36,
+        "value": 0.2680840790383631
+      },
+      {
+        "start": 1011.36,
+        "end": 1023.4,
+        "value": 0.2663463034571306
+      },
+      {
+        "start": 1023.4,
+        "end": 1035.44,
+        "value": 0.27745798758713913
+      },
+      {
+        "start": 1035.44,
+        "end": 1047.48,
+        "value": 0.2967693887403645
+      },
+      {
+        "start": 1047.48,
+        "end": 1059.52,
+        "value": 0.3904321437094226
+      },
+      {
+        "start": 1059.52,
+        "end": 1071.56,
+        "value": 0.4872274210034151
+      },
+      {
+        "start": 1071.56,
+        "end": 1083.6,
+        "value": 0.42337153184897314
+      },
+      {
+        "start": 1083.6,
+        "end": 1095.64,
+        "value": 0.4943107904357163
+      },
+      {
+        "start": 1095.64,
+        "end": 1107.68,
+        "value": 0.50653343023629
+      },
+      {
+        "start": 1107.68,
+        "end": 1119.72,
+        "value": 0.47388993748086694
+      },
+      {
+        "start": 1119.72,
+        "end": 1131.76,
+        "value": 0.4624921514547145
+      },
+      {
+        "start": 1131.76,
+        "end": 1143.8,
+        "value": 0.4418438474924306
+      },
+      {
+        "start": 1143.8,
+        "end": 1155.84,
+        "value": 0.4320927245975078
+      },
+      {
+        "start": 1155.84,
+        "end": 1167.88,
+        "value": 0.30711809780092547
+      },
+      {
+        "start": 1167.88,
+        "end": 1179.92,
+        "value": 0.1579758569613763
+      },
+      {
+        "start": 1179.92,
+        "end": 1191.96,
+        "value": 0.0
+      },
+      {
+        "start": 1191.96,
+        "end": 1204.0,
+        "value": 0.08518654613902923
+      }
+    ],
+    "chapters": [
+      {
+        "start": 0.0,
+        "end": 42.0,
+        "title": "Introduction"
+      },
+      {
+        "start": 42.0,
+        "end": 115.0,
+        "title": "Three themes"
+      },
+      {
+        "start": 115.0,
+        "end": 224.0,
+        "title": "Education"
+      },
+      {
+        "start": 224.0,
+        "end": 345.0,
+        "title": "A great story"
+      },
+      {
+        "start": 345.0,
+        "end": 471.0,
+        "title": "Being wrong"
+      },
+      {
+        "start": 471.0,
+        "end": 521.0,
+        "title": "Moving to Los Angeles"
+      },
+      {
+        "start": 521.0,
+        "end": 676.0,
+        "title": "Hierarchy of subjects"
+      },
+      {
+        "start": 676.0,
+        "end": 772.0,
+        "title": "Academic ability"
+      },
+      {
+        "start": 772.0,
+        "end": 908.0,
+        "title": "Intelligence"
+      },
+      {
+        "start": 908.0,
+        "end": 1203.0,
+        "title": "epiphany"
+      }
+    ],
+    "subtitles": [
+      {
+        "lang": "en",
+        "name": "English",
+        "auto": false
+      },
+      {
+        "lang": "af",
+        "name": "Afrikaans",
+        "auto": false
+      },
+      {
+        "lang": "ar",
+        "name": "Arabic",
+        "auto": false
+      },
+      {
+        "lang": "az",
+        "name": "Azerbaijani",
+        "auto": false
+      },
+      {
+        "lang": "be",
+        "name": "Belarusian",
+        "auto": false
+      },
+      {
+        "lang": "bg",
+        "name": "Bulgarian",
+        "auto": false
+      },
+      {
+        "lang": "bn",
+        "name": "Bangla",
+        "auto": false
+      },
+      {
+        "lang": "ca",
+        "name": "Catalan",
+        "auto": false
+      },
+      {
+        "lang": "ckb",
+        "name": "Central Kurdish",
+        "auto": false
+      },
+      {
+        "lang": "cs",
+        "name": "Czech",
+        "auto": false
+      },
+      {
+        "lang": "da",
+        "name": "Danish",
+        "auto": false
+      },
+      {
+        "lang": "de",
+        "name": "German",
+        "auto": false
+      },
+      {
+        "lang": "el",
+        "name": "Greek",
+        "auto": false
+      },
+      {
+        "lang": "eo",
+        "name": "Esperanto",
+        "auto": false
+      },
+      {
+        "lang": "es",
+        "name": "Spanish",
+        "auto": false
+      },
+      {
+        "lang": "et",
+        "name": "Estonian",
+        "auto": false
+      },
+      {
+        "lang": "eu",
+        "name": "Basque",
+        "auto": false
+      },
+      {
+        "lang": "fa",
+        "name": "Persian",
+        "auto": false
+      },
+      {
+        "lang": "fi",
+        "name": "Finnish",
+        "auto": false
+      },
+      {
+        "lang": "fil",
+        "name": "Filipino",
+        "auto": false
+      },
+      {
+        "lang": "fr",
+        "name": "French",
+        "auto": false
+      },
+      {
+        "lang": "fr-CA",
+        "name": "French (Canada)",
+        "auto": false
+      },
+      {
+        "lang": "gl",
+        "name": "Galician",
+        "auto": false
+      },
+      {
+        "lang": "hr",
+        "name": "Croatian",
+        "auto": false
+      },
+      {
+        "lang": "hu",
+        "name": "Hungarian",
+        "auto": false
+      },
+      {
+        "lang": "hy",
+        "name": "Armenian",
+        "auto": false
+      },
+      {
+        "lang": "id",
+        "name": "Indonesian",
+        "auto": false
+      },
+      {
+        "lang": "inh",
+        "name": "Ingush",
+        "auto": false
+      },
+      {
+        "lang": "it",
+        "name": "Italian",
+        "auto": false
+      },
+      {
+        "lang": "iw",
+        "name": "Hebrew",
+        "auto": false
+      },
+      {
+        "lang": "ja",
+        "name": "Japanese",
+        "auto": false
+      },
+      {
+        "lang": "ka",
+        "name": "Georgian",
+        "auto": false
+      },
+      {
+        "lang": "kn",
+        "name": "Kannada",
+        "auto": false
+      },
+      {
+        "lang": "ko",
+        "name": "Korean",
+        "auto": false
+      },
+      {
+        "lang": "ku",
+        "name": "Kurdish",
+        "auto": false
+      },
+      {
+        "lang": "lo",
+        "name": "Lao",
+        "auto": false
+      },
+      {
+        "lang": "lt",
+        "name": "Lithuanian",
+        "auto": false
+      },
+      {
+        "lang": "lv",
+        "name": "Latvian",
+        "auto": false
+      },
+      {
+        "lang": "mfe",
+        "name": "Morisyen",
+        "auto": false
+      },
+      {
+        "lang": "mk",
+        "name": "Macedonian",
+        "auto": false
+      },
+      {
+        "lang": "mn",
+        "name": "Mongolian",
+        "auto": false
+      },
+      {
+        "lang": "mr",
+        "name": "Marathi",
+        "auto": false
+      },
+      {
+        "lang": "ne",
+        "name": "Nepali",
+        "auto": false
+      },
+      {
+        "lang": "nl",
+        "name": "Dutch",
+        "auto": false
+      },
+      {
+        "lang": "no",
+        "name": "Norwegian",
+        "auto": false
+      },
+      {
+        "lang": "pl",
+        "name": "Polish",
+        "auto": false
+      },
+      {
+        "lang": "pt-BR",
+        "name": "Portuguese (Brazil)",
+        "auto": false
+      },
+      {
+        "lang": "pt-PT",
+        "name": "Portuguese (Portugal)",
+        "auto": false
+      },
+      {
+        "lang": "ro",
+        "name": "Romanian",
+        "auto": false
+      },
+      {
+        "lang": "ru",
+        "name": "Russian",
+        "auto": false
+      },
+      {
+        "lang": "si",
+        "name": "Sinhala",
+        "auto": false
+      },
+      {
+        "lang": "sk",
+        "name": "Slovak",
+        "auto": false
+      },
+      {
+        "lang": "sl",
+        "name": "Slovenian",
+        "auto": false
+      },
+      {
+        "lang": "sq",
+        "name": "Albanian",
+        "auto": false
+      },
+      {
+        "lang": "sr",
+        "name": "Serbian",
+        "auto": false
+      },
+      {
+        "lang": "sv",
+        "name": "Swedish",
+        "auto": false
+      },
+      {
+        "lang": "th",
+        "name": "Thai",
+        "auto": false
+      },
+      {
+        "lang": "tr",
+        "name": "Turkish",
+        "auto": false
+      },
+      {
+        "lang": "uk",
+        "name": "Ukrainian",
+        "auto": false
+      },
+      {
+        "lang": "ur",
+        "name": "Urdu",
+        "auto": false
+      },
+      {
+        "lang": "uz",
+        "name": "Uzbek",
+        "auto": false
+      },
+      {
+        "lang": "vi",
+        "name": "Vietnamese",
+        "auto": false
+      },
+      {
+        "lang": "zh-CN",
+        "name": "Chinese (China)",
+        "auto": false
+      },
+      {
+        "lang": "zh-TW",
+        "name": "Chinese (Taiwan)",
+        "auto": false
+      },
+      {
+        "lang": "en-orig",
+        "name": "English (Original)",
+        "auto": true
+      }
+    ],
+    "is_live": false,
+    "has_drm": false,
+    "file_stem": "Do schools kill creativity？ ｜ Sir Ken Robinson ｜ TED [iG9CE55wbtY]",
+    "language": "en",
+    "sponsor_segments": [
+      {
+        "start": 18.5,
+        "end": 24.813,
+        "category": "sponsor"
+      },
+      {
+        "start": 1169.858,
+        "end": 1203.0,
+        "category": "sponsor"
+      }
+    ]
+  },
+  "ladder": {
+    "video": [
+      {
+        "height": 720,
+        "width": 960,
+        "fps": 30,
+        "hdr": false,
+        "upscaled": true,
+        "variants": [
+          {
+            "format_id": "247-sr",
+            "codec": "vp9",
+            "codec_id": "vp9",
+            "bitrate": 684.4700581878636,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 102927185
+            },
+            "ext": "webm",
+            "combined": false,
+            "upscaled": true
+          },
+          {
+            "format_id": "398-sr",
+            "codec": "av1",
+            "codec_id": "av01.0.08M.08",
+            "bitrate": 497.2701845386533,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 74777004
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": true
+          }
+        ]
+      },
+      {
+        "height": 480,
+        "width": 640,
+        "fps": 30,
+        "hdr": false,
+        "upscaled": true,
+        "variants": [
+          {
+            "format_id": "244-sr",
+            "codec": "vp9",
+            "codec_id": "vp9",
+            "bitrate": 330.52086450540315,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 49702075
+            },
+            "ext": "webm",
+            "combined": false,
+            "upscaled": true
+          },
+          {
+            "format_id": "397-sr",
+            "codec": "av1",
+            "codec_id": "av01.0.08M.08",
+            "bitrate": 241.1850374064838,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 36268200
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": true
+          }
+        ]
+      },
+      {
+        "height": 360,
+        "width": 480,
+        "fps": 30,
+        "hdr": false,
+        "upscaled": true,
+        "variants": [
+          {
+            "format_id": "243-sr",
+            "codec": "vp9",
+            "codec_id": "vp9",
+            "bitrate": 183.74627431421447,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 27630846
+            },
+            "ext": "webm",
+            "combined": false,
+            "upscaled": true
+          },
+          {
+            "format_id": "396-sr",
+            "codec": "av1",
+            "codec_id": "av01.0.08M.08",
+            "bitrate": 121.09734330839568,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 18210013
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": true
+          }
+        ]
+      },
+      {
+        "height": 240,
+        "width": 320,
+        "fps": 30,
+        "hdr": false,
+        "upscaled": false,
+        "variants": [
+          {
+            "format_id": "242",
+            "codec": "vp9",
+            "codec_id": "vp9",
+            "bitrate": 70.26785037406485,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 10566528
+            },
+            "ext": "webm",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "395",
+            "codec": "av1",
+            "codec_id": "av01.0.08M.08",
+            "bitrate": 63.139823773898584,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 9494651
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "134",
+            "codec": "h264",
+            "codec_id": "avc1.640028",
+            "bitrate": 62.247341645885285,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 9360444
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          }
+        ]
+      },
+      {
+        "height": 144,
+        "width": 192,
+        "fps": 30,
+        "hdr": false,
+        "upscaled": false,
+        "variants": [
+          {
+            "format_id": "278",
+            "codec": "vp9",
+            "codec_id": "vp9",
+            "bitrate": 65.61611970074813,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 9867024
+            },
+            "ext": "webm",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "394",
+            "codec": "av1",
+            "codec_id": "av01.0.08M.08",
+            "bitrate": 53.73772236076476,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 8080810
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "160",
+            "codec": "h264",
+            "codec_id": "avc1.640028",
+            "bitrate": 29.42339484621779,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 4424543
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          }
+        ]
+      }
+    ],
+    "audio": [
+      {
+        "format_id": "140",
+        "codec": "aac",
+        "codec_id": "mp4a.40.2",
+        "bitrate": 129.476,
+        "channels": 2,
+        "language": "en",
+        "size": {
+          "kind": "exact",
+          "bytes": 19477579
+        },
+        "tier": "medium",
+        "ext": "m4a",
+        "original": true
+      },
+      {
+        "format_id": "250",
+        "codec": "opus",
+        "codec_id": "opus",
+        "bitrate": 57.357,
+        "channels": 2,
+        "language": "en",
+        "size": {
+          "kind": "exact",
+          "bytes": 8628105
+        },
+        "tier": "low",
+        "ext": "webm",
+        "original": true
+      }
+    ],
+    "source_count": 34
+  },
+  "presets": {
+    "max_quality": {
+      "video": "242",
+      "audio": "140"
+    },
+    "compact": {
+      "video": "134",
+      "audio": "140"
+    }
+  },
+  "repairs": []
+}

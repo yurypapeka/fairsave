@@ -1,0 +1,96 @@
+/* Windows и Linux: внизу окна, место держится всегда */
+
+.slot {
+  min-height: 16px;
+}
+
+/* Под кнопкой — на 8 px ниже; одна в пустой панели (пустое окно) — без отступа */
+.slot:not(:first-child) {
+  margin-top: 8px;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 16px;
+  font-size: var(--fs-fz-caption);
+  line-height: 16px;
+  color: var(--fs-dim);
+}
+
+.subject {
+  flex: none;
+  white-space: nowrap;
+}
+
+.status {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status[data-warning] {
+  color: var(--fs-warning);
+}
+
+/* macOS: в полосе заголовка от «светофоров» (кончаются на x 76) до «Угостить кофе» (ширина − 72),
+   по высоте — на одной линии с ними */
+
+.titleBox {
+  position: absolute;
+  top: var(--fs-lights-top);
+  height: var(--fs-lights-size);
+  left: 88px;
+  right: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  /* Пустая часть полосы тянет окно — мышь ловит только сама строка */
+  pointer-events: none;
+}
+
+.title {
+  pointer-events: auto;
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+  max-width: 100%;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: var(--fs-fz-caption);
+  line-height: 16px;
+  color: var(--fs-dim);
+  white-space: nowrap;
+  transition: background-color 120ms ease;
+}
+
+.title:hover {
+  background: var(--fs-hover);
+}
+
+/* Наведение — цветом текста; предупреждение держит свой цвет */
+.footer:hover .subject,
+.footer:hover .status:not([data-warning]),
+.title:hover .subject,
+.title:hover .sep,
+.title:hover .status:not([data-warning]) {
+  color: var(--fs-text);
+}
+
+.sep {
+  flex: none;
+  white-space: pre;
+}
+
+/* Мерка: та же строка тем же шрифтом с теми же полями, невидимая и вне потока */
+.measure {
+  position: absolute;
+  right: 0;
+  max-width: none;
+  visibility: hidden;
+  pointer-events: none;
+}

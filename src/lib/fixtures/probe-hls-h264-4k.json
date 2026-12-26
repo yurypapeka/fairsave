@@ -1,0 +1,105 @@
+{
+  "status": "ok",
+  "media": {
+    "id": "master",
+    "title": "master",
+    "duration": 10.0,
+    "extractor": "Generic",
+    "webpage_url": "http://127.0.0.1:18933/master.m3u8",
+    "domain": "127.0.0.1:18933",
+    "heatmap": [],
+    "chapters": [],
+    "subtitles": [],
+    "is_live": false,
+    "has_drm": false,
+    "file_stem": "master [master]",
+    "language": null,
+    "sponsor_segments": []
+  },
+  "ladder": {
+    "video": [
+      {
+        "height": 2160,
+        "width": 3840,
+        "fps": 30,
+        "hdr": false,
+        "upscaled": false,
+        "variants": [
+          {
+            "format_id": "20000",
+            "codec": "h264",
+            "codec_id": "avc1.640033",
+            "bitrate": 20000.0,
+            "bitrate_is_average": false,
+            "size": {
+              "kind": "estimated",
+              "bytes": 25000000
+            },
+            "ext": "mp4",
+            "combined": true,
+            "upscaled": false
+          }
+        ]
+      },
+      {
+        "height": 1080,
+        "width": 1920,
+        "fps": 30,
+        "hdr": false,
+        "upscaled": false,
+        "variants": [
+          {
+            "format_id": "6000",
+            "codec": "h264",
+            "codec_id": "avc1.640028",
+            "bitrate": 6000.0,
+            "bitrate_is_average": false,
+            "size": {
+              "kind": "estimated",
+              "bytes": 7500000
+            },
+            "ext": "mp4",
+            "combined": true,
+            "upscaled": false
+          }
+        ]
+      },
+      {
+        "height": 720,
+        "width": 1280,
+        "fps": 30,
+        "hdr": false,
+        "upscaled": false,
+        "variants": [
+          {
+            "format_id": "3000",
+            "codec": "h264",
+            "codec_id": "avc1.64001f",
+            "bitrate": 3000.0,
+            "bitrate_is_average": false,
+            "size": {
+              "kind": "estimated",
+              "bytes": 3750000
+            },
+            "ext": "mp4",
+            "combined": true,
+            "upscaled": false
+          }
+        ]
+      }
+    ],
+    "audio": [],
+    "source_count": 3
+  },
+  "presets": {
+    "max_quality": {
+      "video": "20000",
+      "audio": null
+    },
+    "compact": {
+      "video": "6000",
+      "audio": null
+    }
+  },
+  "repairs": []
+}

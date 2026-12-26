@@ -1,0 +1,32 @@
+.tail {
+  flex: 0 0 auto;
+  white-space: pre;
+}
+
+/* Всё оставшееся место строки: ширина не зависит от текста — по ней подгоняется название */
+.fileRoot {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Название уже подогнано (fitTitle) — overflow лишь страховка */
+.title {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: pre;
+}
+
+/* Скрытая мерка: тот же шрифт и цифры, что у названия */
+.measure {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  white-space: pre;
+  pointer-events: none;
+}

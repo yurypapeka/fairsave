@@ -1,0 +1,35 @@
+{
+ "status": "ok",
+ "media": {
+  "id": "mov_bbb",
+  "title": "mov_bbb",
+  "duration": null,
+  "extractor": "Generic",
+  "webpage_url": "https://www.w3schools.com/html/mov_bbb.mp4",
+  "domain": "w3schools.com",
+  "heatmap": [],
+  "chapters": [],
+  "subtitles": [],
+  "is_live": false,
+  "has_drm": false,
+  "file_stem": "mov_bbb [mov_bbb]",
+  "language": null,
+  "sponsor_segments": []
+ },
+ "ladder": {
+  "video": [],
+  "audio": [],
+  "source_count": 1
+ },
+ "presets": {
+  "max_quality": {
+   "video": null,
+   "audio": null
+  },
+  "compact": {
+   "video": null,
+   "audio": null
+  }
+ },
+ "repairs": []
+}

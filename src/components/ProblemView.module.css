@@ -1,0 +1,179 @@
+/* Отказ: фраза слева, «Журнал ошибок» справа, под ними раскрытый журнал; data-compact — карточка над формой */
+
+/* Отступы — у самих строк, а не gap колонки: свёрнутый Collapse Mantine прячется по
+   transitionend и без переходов остаётся блоком высотой 0, а gap прибавился бы к карточке */
+.failure {
+  display: flex;
+  flex-direction: column;
+}
+
+.failure[data-compact] {
+  padding: 10px 12px;
+  border-radius: var(--fs-radius);
+  background: var(--fs-surface);
+}
+
+/* Длинная фраза переносится, журнал остаётся справа напротив её первой строки */
+.row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Под полем — на 2 px внутрь: при скруглении поля 12 текст вровень с краем казался выпавшим за линию */
+.failure:not([data-compact]) .row,
+.failure:not([data-compact]) .hint {
+  padding-inline: 2px;
+}
+
+/* Windows: справа от поля шестерёнка (36 px через 6, UrlBar) — отказ кончается там же,
+   где поле, а не под шестерёнкой */
+:global(html[data-os="windows"]) .failure:not([data-compact]) {
+  margin-right: 42px;
+}
+
+/* Настройка (SetupView): над отказом не поле, а полоса во всю ширину окна — без
+   скругления поля и без шестерёнки справа. Фраза — вровень с подписью полосы над ней */
+.failure[data-setup] .row,
+.failure[data-setup] .hint {
+  padding-inline: 0;
+}
+
+:global(html[data-os="windows"]) .failure[data-setup] {
+  margin-right: 0;
+}
+
+/* Цвет — по тому, можно ли выбраться (toneFor): красный — только у невозможного,
+   жёлтый — есть действие или подождать, обычный — нужна другая ссылка или вход.
+   Начертание обычное, на ступень крупнее текста окна */
+.message {
+  min-width: 0;
+  margin: 0;
+  font-size: calc(var(--fs-fz-body) + 1px);
+  line-height: 1.4;
+  color: var(--fs-text);
+}
+
+.failure[data-tone="danger"] .message {
+  color: var(--fs-danger);
+}
+
+.failure[data-tone="warning"] .message {
+  color: var(--fs-warning);
+}
+
+.hint {
+  margin: 2px 0 0;
+  font-size: var(--fs-fz-small);
+  line-height: 1.45;
+  color: var(--fs-dim);
+  overflow-wrap: anywhere;
+}
+
+/* Действие — строкой под фразой: ссылка, справа от неё кольцо ожидания или крутилка */
+.actionLine {
+  display: flex;
+  align-items: center;
+  margin-top: 6px;
+  font-size: var(--fs-fz-body);
+  line-height: 1.4;
+}
+
+.failure:not([data-compact]) .actionLine {
+  padding-inline: 2px;
+}
+
+.ring {
+  display: inline-block;
+}
+
+/* svg кольца у Mantine строчный и садится на базовую линию внутри коробки — уезжает на 2 px вниз */
+.ringSvg {
+  display: block;
+}
+
+/* Действие ссылкой (Anchor Mantine кнопкой, inherit): «Повторить» и прочие действия под фразой отказа и под настройкой */
+/* Ссылка с кольцом или крутилкой справа — одна цель подсказки и одна строка текста:
+   кольцо и крутилка стоят на её базовой линии (элемент flex-строки — уже блок) */
+.actionTarget {
+  white-space: nowrap;
+}
+
+/* «Журнал ошибок» — справа в строке фразы, на пиксель мельче её; высота — строка фразы: оба текста на одной линии */
+.detailsToggle {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: calc((var(--fs-fz-body) + 1px) * 1.4);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fs-dim);
+  font: inherit;
+  font-size: var(--fs-fz-body);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.detailsToggle:hover {
+  color: var(--fs-text);
+}
+
+.chevron {
+  transition: transform 150ms ease;
+}
+
+.detailsToggle[data-open] .chevron {
+  transform: rotate(90deg);
+}
+
+/* Кнопка копирования — отдельной строкой под текстом: длинный traceback иначе прячет под
+   ней последнюю строку. Отступа сверху нет — хватает 2 px промежутка .failure */
+.detailBox {
+  display: flex;
+  flex-direction: column;
+  margin-top: 2px;
+  border-radius: var(--fs-row-radius);
+  background: var(--fs-surface);
+}
+
+.failure[data-compact] .detailBox {
+  background: var(--fs-bg);
+}
+
+/* Длинные строки переносятся, а не обрезаются у правого края; высота — по тексту,
+   прокручивается само окно, а не вложенная коробка */
+.detailBox pre {
+  margin: 0;
+  padding: 10px 12px 4px;
+  font-family: var(--fs-font-mono);
+  font-size: var(--fs-fz-caption);
+  line-height: 1.5;
+  color: var(--fs-text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.detailCopy {
+  align-self: flex-end;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin: 0 6px 6px;
+  border-radius: 6px;
+  background: var(--fs-bg);
+  border: 1px solid var(--fs-border);
+  color: var(--fs-dim);
+}
+
+.detailCopy:hover {
+  color: var(--fs-text);
+}
+
+.failure[data-compact] .detailCopy {
+  background: var(--fs-surface);
+}

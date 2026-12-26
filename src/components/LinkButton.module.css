@@ -1,0 +1,14 @@
+/* Кегль и высоту строки Anchor с inherit берёт у строки, а гарнитуру кнопка сама не наследует */
+.link {
+  color: var(--fs-accent);
+  font-family: inherit;
+  vertical-align: baseline;
+}
+
+.link:disabled {
+  color: var(--fs-dim);
+  text-decoration: none;
+  cursor: default;
+  /* Выключенной кнопке WebKit не шлёт событий мыши: подсказку над ней держит обёртка */
+  pointer-events: none;
+}

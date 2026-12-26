@@ -1,0 +1,3 @@
+# `tauri dev` перезапускает приложение и на метаданные файлов, а их пишут Icon Composer, Preview и Finder
+icons/
+.DS_Store

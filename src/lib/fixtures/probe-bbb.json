@@ -1,0 +1,948 @@
+{
+  "status": "ok",
+  "media": {
+    "id": "aqz-KE-bpKQ",
+    "title": "Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film",
+    "duration": 635.0,
+    "extractor": "Youtube",
+    "webpage_url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+    "domain": "youtube.com",
+    "heatmap": [
+      {
+        "start": 0.0,
+        "end": 6.35,
+        "value": 0.21989960479444567
+      },
+      {
+        "start": 6.35,
+        "end": 12.7,
+        "value": 0.0
+      },
+      {
+        "start": 12.7,
+        "end": 19.05,
+        "value": 0.02139342030142311
+      },
+      {
+        "start": 19.05,
+        "end": 25.4,
+        "value": 0.044447314006751074
+      },
+      {
+        "start": 25.4,
+        "end": 31.75,
+        "value": 0.03135397714725342
+      },
+      {
+        "start": 31.75,
+        "end": 38.1,
+        "value": 0.007138968364734168
+      },
+      {
+        "start": 38.1,
+        "end": 44.45,
+        "value": 0.007208966027552589
+      },
+      {
+        "start": 44.45,
+        "end": 50.8,
+        "value": 0.026447001565260236
+      },
+      {
+        "start": 50.8,
+        "end": 57.15,
+        "value": 0.027577949380488232
+      },
+      {
+        "start": 57.15,
+        "end": 63.5,
+        "value": 0.02712404626682056
+      },
+      {
+        "start": 63.5,
+        "end": 69.85,
+        "value": 0.005370806248800972
+      },
+      {
+        "start": 69.85,
+        "end": 76.2,
+        "value": 0.020958651164267615
+      },
+      {
+        "start": 76.2,
+        "end": 82.55,
+        "value": 0.02044960566100329
+      },
+      {
+        "start": 82.55,
+        "end": 88.9,
+        "value": 0.03340386062590362
+      },
+      {
+        "start": 88.9,
+        "end": 95.25,
+        "value": 0.04831129556755905
+      },
+      {
+        "start": 95.25,
+        "end": 101.6,
+        "value": 0.0277428957960995
+      },
+      {
+        "start": 101.6,
+        "end": 107.95,
+        "value": 0.023480802528011744
+      },
+      {
+        "start": 107.95,
+        "end": 114.3,
+        "value": 0.025428694219801172
+      },
+      {
+        "start": 114.3,
+        "end": 120.65,
+        "value": 0.03051289946112136
+      },
+      {
+        "start": 120.65,
+        "end": 127.0,
+        "value": 0.0336678662339856
+      },
+      {
+        "start": 127.0,
+        "end": 133.35,
+        "value": 0.03673639358531995
+      },
+      {
+        "start": 133.35,
+        "end": 139.7,
+        "value": 0.03618501776467127
+      },
+      {
+        "start": 139.7,
+        "end": 146.05,
+        "value": 0.044504355371403584
+      },
+      {
+        "start": 146.05,
+        "end": 152.4,
+        "value": 0.04901254619166682
+      },
+      {
+        "start": 152.4,
+        "end": 158.75,
+        "value": 0.06373859295899952
+      },
+      {
+        "start": 158.75,
+        "end": 165.1,
+        "value": 0.06924167844491923
+      },
+      {
+        "start": 165.1,
+        "end": 171.45,
+        "value": 0.07509732427443709
+      },
+      {
+        "start": 171.45,
+        "end": 177.8,
+        "value": 0.08320330362046324
+      },
+      {
+        "start": 177.8,
+        "end": 184.15,
+        "value": 0.091450480175073
+      },
+      {
+        "start": 184.15,
+        "end": 190.5,
+        "value": 0.10308292831280225
+      },
+      {
+        "start": 190.5,
+        "end": 196.85,
+        "value": 0.1582753162400419
+      },
+      {
+        "start": 196.85,
+        "end": 203.2,
+        "value": 0.1077419073675641
+      },
+      {
+        "start": 203.2,
+        "end": 209.55,
+        "value": 0.09634964351791236
+      },
+      {
+        "start": 209.55,
+        "end": 215.9,
+        "value": 0.08839279380791829
+      },
+      {
+        "start": 215.9,
+        "end": 222.25,
+        "value": 0.09170979843966268
+      },
+      {
+        "start": 222.25,
+        "end": 228.6,
+        "value": 0.09331210070894508
+      },
+      {
+        "start": 228.6,
+        "end": 234.95,
+        "value": 0.0953127550620966
+      },
+      {
+        "start": 234.95,
+        "end": 241.3,
+        "value": 0.0936237249193771
+      },
+      {
+        "start": 241.3,
+        "end": 247.65,
+        "value": 0.10137711988414616
+      },
+      {
+        "start": 247.65,
+        "end": 254.0,
+        "value": 0.11239425202845992
+      },
+      {
+        "start": 254.0,
+        "end": 260.35,
+        "value": 0.12225584583245526
+      },
+      {
+        "start": 260.35,
+        "end": 266.7,
+        "value": 0.1188364407736482
+      },
+      {
+        "start": 266.7,
+        "end": 273.05,
+        "value": 0.12507257870644656
+      },
+      {
+        "start": 273.05,
+        "end": 279.4,
+        "value": 0.12904388841439884
+      },
+      {
+        "start": 279.4,
+        "end": 285.75,
+        "value": 0.12490469969644524
+      },
+      {
+        "start": 285.75,
+        "end": 292.1,
+        "value": 0.1183282365884466
+      },
+      {
+        "start": 292.1,
+        "end": 298.45,
+        "value": 0.12836314191336257
+      },
+      {
+        "start": 298.45,
+        "end": 304.8,
+        "value": 0.128115602101651
+      },
+      {
+        "start": 304.8,
+        "end": 311.15,
+        "value": 0.12126703269450932
+      },
+      {
+        "start": 311.15,
+        "end": 317.5,
+        "value": 0.12505238707294125
+      },
+      {
+        "start": 317.5,
+        "end": 323.85,
+        "value": 0.12849828163189456
+      },
+      {
+        "start": 323.85,
+        "end": 330.2,
+        "value": 0.13721823086243587
+      },
+      {
+        "start": 330.2,
+        "end": 336.55,
+        "value": 0.14348830996965029
+      },
+      {
+        "start": 336.55,
+        "end": 342.9,
+        "value": 0.15780215896156735
+      },
+      {
+        "start": 342.9,
+        "end": 349.25,
+        "value": 0.14583424125574268
+      },
+      {
+        "start": 349.25,
+        "end": 355.6,
+        "value": 0.14171404228834764
+      },
+      {
+        "start": 355.6,
+        "end": 361.95,
+        "value": 0.1405477350768264
+      },
+      {
+        "start": 361.95,
+        "end": 368.3,
+        "value": 0.13359344804568904
+      },
+      {
+        "start": 368.3,
+        "end": 374.65,
+        "value": 0.1450940736618193
+      },
+      {
+        "start": 374.65,
+        "end": 381.0,
+        "value": 0.15949806387474225
+      },
+      {
+        "start": 381.0,
+        "end": 387.35,
+        "value": 0.1594198453325681
+      },
+      {
+        "start": 387.35,
+        "end": 393.7,
+        "value": 0.141542221102281
+      },
+      {
+        "start": 393.7,
+        "end": 400.05,
+        "value": 0.14987867352217493
+      },
+      {
+        "start": 400.05,
+        "end": 406.4,
+        "value": 0.134703362909349
+      },
+      {
+        "start": 406.4,
+        "end": 412.75,
+        "value": 0.13434380760700082
+      },
+      {
+        "start": 412.75,
+        "end": 419.1,
+        "value": 0.13028620270347224
+      },
+      {
+        "start": 419.1,
+        "end": 425.45,
+        "value": 0.16332692641584637
+      },
+      {
+        "start": 425.45,
+        "end": 431.8,
+        "value": 0.15259420785205033
+      },
+      {
+        "start": 431.8,
+        "end": 438.15,
+        "value": 0.1575101975561441
+      },
+      {
+        "start": 438.15,
+        "end": 444.5,
+        "value": 0.17242695910946626
+      },
+      {
+        "start": 444.5,
+        "end": 450.85,
+        "value": 0.1787371330317841
+      },
+      {
+        "start": 450.85,
+        "end": 457.2,
+        "value": 0.149711756018531
+      },
+      {
+        "start": 457.2,
+        "end": 463.55,
+        "value": 0.1597491612599762
+      },
+      {
+        "start": 463.55,
+        "end": 469.9,
+        "value": 0.1493073464446103
+      },
+      {
+        "start": 469.9,
+        "end": 476.25,
+        "value": 0.13652171565713828
+      },
+      {
+        "start": 476.25,
+        "end": 482.6,
+        "value": 0.1599770863419969
+      },
+      {
+        "start": 482.6,
+        "end": 488.95,
+        "value": 0.15997078847535595
+      },
+      {
+        "start": 488.95,
+        "end": 495.3,
+        "value": 0.1737361942410144
+      },
+      {
+        "start": 495.3,
+        "end": 501.65,
+        "value": 0.1897707550101272
+      },
+      {
+        "start": 501.65,
+        "end": 508.0,
+        "value": 0.22623424905355924
+      },
+      {
+        "start": 508.0,
+        "end": 514.35,
+        "value": 0.2932644628764679
+      },
+      {
+        "start": 514.35,
+        "end": 520.7,
+        "value": 0.37744395986393625
+      },
+      {
+        "start": 520.7,
+        "end": 527.05,
+        "value": 0.4401400395549293
+      },
+      {
+        "start": 527.05,
+        "end": 533.4,
+        "value": 0.4639841472600831
+      },
+      {
+        "start": 533.4,
+        "end": 539.75,
+        "value": 0.48465788005299537
+      },
+      {
+        "start": 539.75,
+        "end": 546.1,
+        "value": 0.5293155235754268
+      },
+      {
+        "start": 546.1,
+        "end": 552.45,
+        "value": 0.5238590711478408
+      },
+      {
+        "start": 552.45,
+        "end": 558.8,
+        "value": 0.5597966212137773
+      },
+      {
+        "start": 558.8,
+        "end": 565.15,
+        "value": 0.5916661340322075
+      },
+      {
+        "start": 565.15,
+        "end": 571.5,
+        "value": 0.618347839299308
+      },
+      {
+        "start": 571.5,
+        "end": 577.85,
+        "value": 0.6567683833825837
+      },
+      {
+        "start": 577.85,
+        "end": 584.2,
+        "value": 0.7111669516611573
+      },
+      {
+        "start": 584.2,
+        "end": 590.55,
+        "value": 0.7282268628097971
+      },
+      {
+        "start": 590.55,
+        "end": 596.9,
+        "value": 0.8354128031638559
+      },
+      {
+        "start": 596.9,
+        "end": 603.25,
+        "value": 0.8513250603243079
+      },
+      {
+        "start": 603.25,
+        "end": 609.6,
+        "value": 0.8753493543208377
+      },
+      {
+        "start": 609.6,
+        "end": 615.95,
+        "value": 0.8915057379454325
+      },
+      {
+        "start": 615.95,
+        "end": 622.3,
+        "value": 0.9075724130268824
+      },
+      {
+        "start": 622.3,
+        "end": 628.65,
+        "value": 0.9070950251204352
+      },
+      {
+        "start": 628.65,
+        "end": 635.0,
+        "value": 1.0
+      }
+    ],
+    "chapters": [],
+    "subtitles": [],
+    "is_live": false,
+    "has_drm": false,
+    "file_stem": "Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film [aqz-KE-bpKQ]",
+    "language": null,
+    "sponsor_segments": []
+  },
+  "ladder": {
+    "video": [
+      {
+        "height": 2160,
+        "width": 3840,
+        "fps": 60,
+        "hdr": false,
+        "upscaled": false,
+        "variants": [
+          {
+            "format_id": "315",
+            "codec": "vp9",
+            "codec_id": "vp9",
+            "bitrate": 17162.45015433071,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 1362269481
+            },
+            "ext": "webm",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "401",
+            "codec": "av1",
+            "codec_id": "av01.0.08M.08",
+            "bitrate": 8975.688566929133,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 712445280
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          }
+        ]
+      },
+      {
+        "height": 1440,
+        "width": 2560,
+        "fps": 60,
+        "hdr": false,
+        "upscaled": false,
+        "variants": [
+          {
+            "format_id": "308",
+            "codec": "vp9",
+            "codec_id": "vp9",
+            "bitrate": 5963.637215748032,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 473363704
+            },
+            "ext": "webm",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "400",
+            "codec": "av1",
+            "codec_id": "av01.0.08M.08",
+            "bitrate": 3937.6921322834646,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 312554313
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          }
+        ]
+      },
+      {
+        "height": 1080,
+        "width": 1920,
+        "fps": 60,
+        "hdr": false,
+        "upscaled": false,
+        "variants": [
+          {
+            "format_id": "299",
+            "codec": "h264",
+            "codec_id": "avc1.640028",
+            "bitrate": 3245.6019275590547,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 257619653
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "303",
+            "codec": "vp9",
+            "codec_id": "vp9",
+            "bitrate": 2125.81025511811,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 168736189
+            },
+            "ext": "webm",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "399",
+            "codec": "av1",
+            "codec_id": "av01.0.08M.08",
+            "bitrate": 1567.0787527559055,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 124386876
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          }
+        ]
+      },
+      {
+        "height": 720,
+        "width": 1280,
+        "fps": 60,
+        "hdr": false,
+        "upscaled": false,
+        "variants": [
+          {
+            "format_id": "298",
+            "codec": "h264",
+            "codec_id": "avc1.640028",
+            "bitrate": 1896.3762771653542,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 150524867
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "302",
+            "codec": "vp9",
+            "codec_id": "vp9",
+            "bitrate": 1419.5442141732283,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 112676322
+            },
+            "ext": "webm",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "398",
+            "codec": "av1",
+            "codec_id": "av01.0.08M.08",
+            "bitrate": 898.0639622047245,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 71283827
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          }
+        ]
+      },
+      {
+        "height": 480,
+        "width": 854,
+        "fps": 30,
+        "hdr": false,
+        "upscaled": false,
+        "variants": [
+          {
+            "format_id": "244",
+            "codec": "vp9",
+            "codec_id": "vp9",
+            "bitrate": 417.48739527559053,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 33138062
+            },
+            "ext": "webm",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "135",
+            "codec": "h264",
+            "codec_id": "avc1.640028",
+            "bitrate": 355.36559370078743,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 28207144
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "397",
+            "codec": "av1",
+            "codec_id": "av01.0.08M.08",
+            "bitrate": 327.54108976377955,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 25998574
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          }
+        ]
+      },
+      {
+        "height": 360,
+        "width": 640,
+        "fps": 30,
+        "hdr": false,
+        "upscaled": false,
+        "variants": [
+          {
+            "format_id": "243",
+            "codec": "vp9",
+            "codec_id": "vp9",
+            "bitrate": 303.7421858267717,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 24109536
+            },
+            "ext": "webm",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "134",
+            "codec": "h264",
+            "codec_id": "avc1.640028",
+            "bitrate": 230.47697637795275,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 18294110
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "396",
+            "codec": "av1",
+            "codec_id": "av01.0.08M.08",
+            "bitrate": 192.74088818897638,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 15298808
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          }
+        ]
+      },
+      {
+        "height": 240,
+        "width": 426,
+        "fps": 30,
+        "hdr": false,
+        "upscaled": false,
+        "variants": [
+          {
+            "format_id": "242",
+            "codec": "vp9",
+            "codec_id": "vp9",
+            "bitrate": 128.48228031496063,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 10198281
+            },
+            "ext": "webm",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "133",
+            "codec": "h264",
+            "codec_id": "avc1.640028",
+            "bitrate": 117.4612031496063,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 9323483
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "395",
+            "codec": "av1",
+            "codec_id": "av01.0.08M.08",
+            "bitrate": 95.45558425196852,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 7576787
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          }
+        ]
+      },
+      {
+        "height": 144,
+        "width": 256,
+        "fps": 30,
+        "hdr": false,
+        "upscaled": false,
+        "variants": [
+          {
+            "format_id": "278",
+            "codec": "vp9",
+            "codec_id": "vp9",
+            "bitrate": 66.64330078740157,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 5289812
+            },
+            "ext": "webm",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "394",
+            "codec": "av1",
+            "codec_id": "av01.0.08M.08",
+            "bitrate": 58.45332913385827,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 4639733
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "160",
+            "codec": "h264",
+            "codec_id": "avc1.640028",
+            "bitrate": 54.474242519685035,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 4323893
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          }
+        ]
+      }
+    ],
+    "audio": [
+      {
+        "format_id": "140",
+        "codec": "aac",
+        "codec_id": "mp4a.40.2",
+        "bitrate": 129.481,
+        "channels": 2,
+        "language": null,
+        "size": {
+          "kind": "exact",
+          "bytes": 10271496
+        },
+        "tier": "medium",
+        "ext": "m4a",
+        "original": true
+      },
+      {
+        "format_id": "250",
+        "codec": "opus",
+        "codec_id": "opus",
+        "bitrate": 65.377,
+        "channels": 2,
+        "language": null,
+        "size": {
+          "kind": "exact",
+          "bytes": 5186043
+        },
+        "tier": "low",
+        "ext": "webm",
+        "original": true
+      }
+    ],
+    "source_count": 53
+  },
+  "presets": {
+    "max_quality": {
+      "video": "315",
+      "audio": "140"
+    },
+    "compact": {
+      "video": "399",
+      "audio": "140"
+    }
+  },
+  "repairs": []
+}

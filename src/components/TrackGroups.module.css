@@ -1,0 +1,123 @@
+.group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Заголовок-выключатель: флажок и слово; справа — выбор качества или языка. Строки сдвинуты
+   на ширину флажка — вложенный список, контрол справа не липнет к первой строке */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  margin-bottom: 6px;
+}
+
+/* Кликается только флажок со словом: иначе щелчок «по пустому месту», чтобы снять
+   фокус с поля, выключал бы группу */
+.toggleRoot {
+  flex: none;
+  min-width: 0;
+}
+
+.toggleBody {
+  align-items: center;
+  /* 8 px — как отступ строки: флажок над кружками радиокнопок */
+  padding-left: 8px;
+  min-height: 28px;
+}
+
+.toggleLabel {
+  display: block;
+  padding-inline-start: 8px !important;
+  font-size: var(--fs-fz-small);
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  /* Основной цвет: заголовок не бледнее строк под ним */
+  color: var(--fs-text);
+  cursor: pointer;
+}
+
+/* Выключенная группа — та же dim-подпись, что у включённой (5.07:1 светлая, 5.93:1 тёмная):
+   заголовок — единственный способ включить её обратно, а faint (2.21:1 / 2.84:1) делал бы
+   его выключенным на вид. Faint — только у заголовка, флажок которого заблокирован */
+.toggleRoot:has(input:disabled) .toggleLabel {
+  color: var(--fs-faint);
+}
+
+.toggleInput {
+  cursor: pointer;
+}
+
+/* Флажок единственной включённой группы заблокирован (снять обе нельзя), но он
+   ВКЛЮЧЁН — серый читался бы как «выключено». Остаётся акцентным, тише. */
+.toggleRoot:has(input:disabled:checked) .toggleInput {
+  background: var(--fs-accent);
+  border-color: var(--fs-accent);
+  opacity: 0.5;
+}
+
+.toggleRoot:has(input:disabled:checked) svg {
+  color: var(--fs-on-accent);
+}
+
+.toggleRoot:has(input:disabled) .toggleLabel,
+.toggleRoot:has(input:disabled) .toggleInput {
+  cursor: default;
+}
+
+/* Строки и «Показать ещё» — со сдвигом: радиокнопка под словом заголовка
+   (флажок 16 + зазор 8) */
+.nested {
+  display: flex;
+  flex-direction: column;
+  margin-left: 24px;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+/* Прямая ссылка: одна строка без радиокнопки и подложки (BestAvailable) — посередине
+   пустоты от шапки до «Скачать». Секция растягивается на остаток формы (.form[data-fill]
+   в App.module.css); сверху у неё отступ формы 18 px, снизу — 16 px поля .content и 10 px
+   над кнопкой: 8 px сверху выравнивают середину ровно между шапкой и кнопкой
+   (18 + 8 = 16 + 10) */
+.bestAvailable {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 8px;
+}
+
+.single {
+  margin: 0;
+  font-size: var(--fs-fz-body);
+  line-height: 1.45;
+  color: var(--fs-text);
+  text-align: center;
+}
+
+.singleTitle {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.singleHint {
+  font-size: var(--fs-fz-small);
+  color: var(--fs-dim);
+}
+
+.more {
+  align-self: flex-start;
+  margin: 2px 0 0 4px;
+  padding: 4px;
+  border-radius: 4px;
+  font-size: var(--fs-fz-small);
+}

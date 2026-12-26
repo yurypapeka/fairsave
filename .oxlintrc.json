@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react", "unicorn", "oxc", "import", "vitest"],
+  "categories": { "correctness": "error" },
+  "rules": {
+    "react-hooks/rules-of-hooks": "error",
+    "react-hooks/exhaustive-deps": "warn",
+    // Правила React Compiler, а его в проекте нет: часы окна берут Date.now() при перерисовке,
+    // поля и списки сверяются с пропсами в эффекте
+    "react/purity": "off",
+    "react/set-state-in-effect": "off",
+    // vitest принимает второй аргумент expect — сообщение, по которому видно строку таблицы
+    "vitest/valid-expect": ["error", { "maxArgs": 2 }],
+    // if в тесте сужает тип размеченного объединения, а не прячет проверку
+    "vitest/no-conditional-expect": "off"
+  },
+  "overrides": [
+    {
+      // В сценарии e2e поле then — массив шагов, а не метод обещания
+      "files": ["src/lib/e2e.ts", "src/lib/e2e.test.ts"],
+      "rules": { "unicorn/no-thenable": "off" }
+    }
+  ],
+  "ignorePatterns": ["dist", "src-tauri", "src/lib/fixtures"]
+}

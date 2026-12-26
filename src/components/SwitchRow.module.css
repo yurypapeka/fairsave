@@ -1,0 +1,30 @@
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.text {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  cursor: pointer;
+}
+
+.label {
+  font-size: var(--fs-fz-body);
+  line-height: 1.4;
+  color: var(--fs-text);
+}
+
+.description {
+  font-size: var(--fs-fz-caption);
+  color: var(--fs-dim);
+}
+
+.switch {
+  flex: none;
+}

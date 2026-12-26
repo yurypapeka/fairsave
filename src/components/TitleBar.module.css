@@ -1,0 +1,53 @@
+.bar {
+  flex: none;
+  position: relative;
+  height: var(--fs-titlebar);
+}
+
+/* Только мок: как их ставит macOS 27 — 14 px с шагом 23, верх на 18 px при trafficLightPosition y 27 */
+.lights {
+  position: absolute;
+  left: 16px;
+  top: var(--fs-lights-top);
+  display: flex;
+  gap: 9px;
+}
+
+.lights i {
+  display: block;
+  width: var(--fs-lights-size);
+  height: var(--fs-lights-size);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 0.5px var(--fs-mock-ring);
+}
+
+.lights i[data-k="close"] {
+  background: var(--fs-mock-close);
+}
+
+.lights i[data-k="minimize"] {
+  background: var(--fs-mock-minimize);
+}
+
+.lights i[data-k="zoom"] {
+  background: var(--fs-mock-zoom);
+}
+
+/* 28 px, в 11 px от верха и правого края окна; центр — вровень с центром «светофоров» (25 px) */
+.gear,
+.coffee {
+  position: absolute;
+  top: calc(var(--fs-lights-top) + var(--fs-lights-size) / 2 - 14px);
+  right: 11px;
+  color: var(--fs-dim);
+}
+
+/* «Угостить кофе» — вплотную слева от шестерёнки */
+.coffee {
+  right: 39px;
+}
+
+.gear:hover,
+.coffee:hover {
+  color: var(--fs-text);
+}

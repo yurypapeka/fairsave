@@ -1,0 +1,115 @@
+.app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--fs-bg);
+}
+
+/* Windows, настройка: поля нет — кнопки там же, где они стоят рядом с полем (36 px посередине поля) */
+.cornerSettings {
+  position: absolute;
+  top: calc(var(--fs-gutter) + (var(--fs-url-h) - 36px) / 2);
+  right: var(--fs-gutter);
+  z-index: 2;
+  /* Зазор — как у кнопок рядом с полем (UrlBar .bar) */
+  display: flex;
+  gap: 6px;
+}
+
+/* Распорка над полем ссылки: при data-centered растёт наравне с содержимым под полем — поле
+   посередине; пришла форма — сжимается в ноль, и поле плавно уезжает наверх */
+.lift {
+  flex: 0 1 0;
+  min-height: 0;
+  transition: flex-grow 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.app[data-centered] .lift {
+  flex-grow: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lift {
+    transition: none;
+  }
+}
+
+/* Поле ссылки — в --fs-gutter от краёв окна; на Mac сверху — от низа «светофоров» */
+.top {
+  flex: none;
+  position: relative;
+  z-index: 1;
+  padding: var(--fs-gutter) var(--fs-gutter) 12px;
+  box-shadow: 0 1px 0 transparent;
+  transition: box-shadow 150ms ease;
+}
+
+/* Содержимое уехало под поле ссылки — та же черта, что над нижней панелью */
+.top[data-shadow] {
+  box-shadow: 0 1px 0 var(--fs-border);
+}
+
+/* Посередине окна строка под полем — в 8 px от него (вместе с отступом .content) */
+.app[data-centered] .top {
+  padding-bottom: 4px;
+}
+
+/* Отказ чтения — вплотную, как ошибка поля в Ant Design: строка фразы в 1 px под полем */
+.app[data-centered][data-failed] .top {
+  padding-bottom: 0;
+}
+
+/* 7 px, ушедшие над фразой (4 под полем и 3 над ней), — вниз: распорка и содержимое делят окно
+   поровну, и сумма отступов должна совпадать с пустым окном, иначе поле при отказе сдвигается */
+.app[data-centered][data-failed] .content {
+  padding-top: 1px;
+  padding-bottom: calc(16px + 7px);
+}
+
+/* На Mac сверху полоса заголовка (32 px): поле — в 16 px от низа «светофоров» */
+.top[data-titlebar] {
+  padding-top: calc(var(--fs-lights-bottom) + var(--fs-gutter) - var(--fs-titlebar));
+}
+
+.content {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* Место под полосу прокрутки — всегда, а правый отступ меньше на её ширину (--fs-scrollbar,
+     App.tsx): строки в 16 px от края окна и с классической полосой (8 px), и с накладной */
+  scrollbar-gutter: stable;
+  padding: 4px calc(var(--fs-gutter) - var(--fs-scrollbar, 0px)) 16px var(--fs-gutter);
+  overscroll-behavior: contain;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Прямая ссылка: форма во всю высоту — «Лучшее доступное» посередине (.bestAvailable) */
+.form[data-fill] {
+  min-height: 100%;
+}
+
+/* Под кнопкой — столько же, сколько по бокам от неё */
+.bottom {
+  flex: none;
+  position: relative;
+  padding: 10px var(--fs-gutter) var(--fs-gutter);
+  background: var(--fs-bg);
+  box-shadow: 0 -1px 0 transparent;
+  transition: box-shadow 150ms ease;
+}
+
+.bottom[data-shadow] {
+  box-shadow: 0 -1px 0 var(--fs-border);
+}
+
+/* Пустой низ не отнимает места у содержимого */
+.bottom:empty {
+  display: none;
+}

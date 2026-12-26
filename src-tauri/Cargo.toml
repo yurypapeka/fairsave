@@ -1,0 +1,108 @@
+[package]
+name = "fairsave"
+version = "0.1.0"
+description = "Media downloader"
+authors = ["FairSave"]
+license = "GPL-3.0-or-later"
+edition = "2021"
+# Бинарников два: без default-run `tauri dev` не знает, какой запускать
+default-run = "fairsave"
+
+[lib]
+# Суффикс _lib: иначе имя библиотеки конфликтует с бинарником на Windows (cargo#8519)
+name = "fairsave_lib"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "depctl"
+path = "src/bin/depctl.rs"
+# Бандлер Tauri кладёт в .app каждый [[bin]], а Tauri CLI собирает с --no-default-features:
+# под фичей из default depctl есть у cargo run/test/clippy и не попадает в поставку
+required-features = ["depctl"]
+
+[features]
+default = ["depctl"]
+depctl = []
+
+[build-dependencies]
+tauri-build = { version = "2.8", features = [] }
+
+[dependencies]
+# Тот же major.minor, что у npm-пакетов @tauri-apps/* (там тоже «~»): иначе `tauri dev` и
+# `tauri build` не собирают. Минорную версию поднимать руками и с обеих сторон сразу.
+tauri = { version = "~2.13", features = [] }
+tauri-plugin-opener = "~2.7"
+tauri-plugin-dialog = "~2.9"
+tauri-plugin-clipboard-manager = "~2.5"
+# TLS и прокси даёт reqwest ниже: со своими фичами плагин принёс бы второй криптопровайдер
+tauri-plugin-updater = { version = "~2.14", default-features = false }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+# Сертификаты проверяет ОС (rustls-platform-verifier), а не вшитые корни: запросы проходят и
+# за антивирусом или корпоративным прокси со своим корнем. Прокси — системный, как у yt-dlp.
+# Подлинность скачанного держат подписи и хэши, а не TLS.
+reqwest = { version = "0.13", default-features = false, features = [
+    "rustls",
+    "json",
+    "system-proxy",
+] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "time", "sync"] }
+
+sha2 = "0.11"
+# data: URL значка сайта (siteicon.rs)
+base64 = "0.23"
+hex = "0.4"
+# Только распаковка: фича «deflate» тянет ещё и сжатие zopfli
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+# Исходники провайдера PO-токенов: выпуск GitHub — только tar.gz
+flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
+tar = { version = "0.4", default-features = false }
+# rpgp — чистый Rust, без нативных зависимостей вроде nettle
+pgp = "0.21"
+# Подпись манифеста управляемых компонентов (minisign, Ed25519)
+minisign-verify = "0.3"
+# Имена файлов без различий записи: ExFAT и HFS+ отдают «й» и «ё» разложенными (download/place.rs)
+icu_normalizer = { version = "2", default-features = false, features = ["compiled_data"] }
+
+[dev-dependencies]
+# Только тесты: подписывать манифесты прямо в тесте; в приложение не линкуется
+minisign = "0.10"
+
+# Сигнал дереву процессов при отмене, statvfs (disk.rs)
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+# Свободное место «для важного» (disk.rs), запрет сна (awake.rs), вопрос при выходе (quit.rs); те же
+# версии, что у tao и wry
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSAlert", "NSApplication", "NSButton", "NSControl", "NSResponder", "NSView"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSURL", "NSString", "NSValue", "NSError", "NSProcessInfo"] }
+
+# Второй запуск показывает уже открытое окно; на macOS так делает сама система
+[target.'cfg(windows)'.dependencies]
+tauri-plugin-single-instance = "~2.5"
+
+# panic = "abort" не ставить: паника задачи tokio должна стать отказом в окне, а не концом приложения
+[profile.release]
+strip = true
+
+# Хэширование и распаковка без оптимизаций в 9 раз медленнее: в `tauri dev` первая установка
+# стояла на проверке по 14 с. Только профиль dev
+[profile.dev.package.sha2]
+opt-level = 3
+[profile.dev.package.flate2]
+opt-level = 3
+[profile.dev.package.miniz_oxide]
+opt-level = 3
+[profile.dev.package.zlib-rs]
+opt-level = 3
+[profile.dev.package.crc32fast]
+opt-level = 3
+[profile.dev.package.adler2]
+opt-level = 3
+[profile.dev.package.zip]
+opt-level = 3

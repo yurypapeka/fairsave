@@ -1,0 +1,178 @@
+{
+ "status": "ok",
+ "media": {
+  "id": "76979871",
+  "title": "The New Vimeo Player (You Know, For Videos)",
+  "duration": 62,
+  "extractor": "Vimeo",
+  "webpage_url": "https://player.vimeo.com/video/76979871",
+  "domain": "player.vimeo.com",
+  "heatmap": [],
+  "chapters": [],
+  "subtitles": [
+   {
+    "lang": "en",
+    "name": null,
+    "auto": false
+   },
+   {
+    "lang": "es",
+    "name": null,
+    "auto": false
+   },
+   {
+    "lang": "fr",
+    "name": null,
+    "auto": false
+   },
+   {
+    "lang": "de",
+    "name": null,
+    "auto": false
+   }
+  ],
+  "is_live": false,
+  "has_drm": true,
+  "file_stem": "The New Vimeo Player (You Know, For Videos) [76979871]",
+  "language": "en",
+  "sponsor_segments": []
+ },
+ "ladder": {
+  "video": [
+   {
+    "height": 720,
+    "width": 1280,
+    "fps": 24,
+    "hdr": false,
+    "upscaled": false,
+    "variants": [
+     {
+      "format_id": "hls-akfire_interconnect_quic-2644",
+      "codec": "h264",
+      "codec_id": "avc1.640028",
+      "bitrate": 2644.0,
+      "bitrate_is_average": false,
+      "size": {
+       "bytes": 20491000,
+       "kind": "estimated"
+      },
+      "ext": "mp4",
+      "combined": false,
+      "upscaled": false
+     }
+    ]
+   },
+   {
+    "height": 540,
+    "width": 960,
+    "fps": 24,
+    "hdr": false,
+    "upscaled": false,
+    "variants": [
+     {
+      "format_id": "hls-akfire_interconnect_quic-1526",
+      "codec": "h264",
+      "codec_id": "avc1.640028",
+      "bitrate": 1526.0,
+      "bitrate_is_average": false,
+      "size": {
+       "bytes": 11826500,
+       "kind": "estimated"
+      },
+      "ext": "mp4",
+      "combined": false,
+      "upscaled": false
+     }
+    ]
+   },
+   {
+    "height": 360,
+    "width": 640,
+    "fps": 24,
+    "hdr": false,
+    "upscaled": false,
+    "variants": [
+     {
+      "format_id": "hls-akfire_interconnect_quic-794",
+      "codec": "h264",
+      "codec_id": "avc1.640028",
+      "bitrate": 794.0,
+      "bitrate_is_average": false,
+      "size": {
+       "bytes": 6153500,
+       "kind": "estimated"
+      },
+      "ext": "mp4",
+      "combined": false,
+      "upscaled": false
+     }
+    ]
+   },
+   {
+    "height": 270,
+    "width": 480,
+    "fps": 24,
+    "hdr": false,
+    "upscaled": false,
+    "variants": [
+     {
+      "format_id": "hls-akfire_interconnect_quic-407",
+      "codec": "h264",
+      "codec_id": "avc1.640028",
+      "bitrate": 407.0,
+      "bitrate_is_average": false,
+      "size": {
+       "bytes": 3154250,
+       "kind": "estimated"
+      },
+      "ext": "mp4",
+      "combined": false,
+      "upscaled": false
+     }
+    ]
+   }
+  ],
+  "audio": [
+   {
+    "format_id": "hls-akfire_interconnect_quic-audio-high-English",
+    "codec": "other",
+    "codec_id": null,
+    "bitrate": null,
+    "channels": null,
+    "language": "en",
+    "size": {
+     "kind": "unknown"
+    },
+    "tier": "English, high",
+    "ext": "mp4",
+    "original": false
+   },
+   {
+    "format_id": "hls-akfire_interconnect_quic-audio-low-English",
+    "codec": "other",
+    "codec_id": null,
+    "bitrate": null,
+    "channels": null,
+    "language": "en",
+    "size": {
+     "kind": "unknown"
+    },
+    "tier": "English, low",
+    "ext": "mp4",
+    "original": false
+   }
+  ],
+  "source_count": 12
+ },
+ "presets": {
+  "max_quality": {
+   "video": "hls-akfire_interconnect_quic-2644",
+   "audio": "hls-akfire_interconnect_quic-audio-high-English"
+  },
+  "compact": {
+   "video": "hls-akfire_interconnect_quic-2644",
+   "audio": "hls-akfire_interconnect_quic-audio-high-English"
+  }
+ },
+ "repairs": []
+}

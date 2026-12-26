@@ -1,0 +1,63 @@
+/* Качество видео и язык звука — списками в строке заголовка, у правого края; одной
+   ширины, чтобы стоять друг под другом одной колонкой. Ширина — по самой длинной строке
+   обоих списков (HeaderSelectWidth); в узкой строке заголовка поле сжимается */
+.select {
+  flex: 0 1 auto;
+  min-width: 0;
+  width: var(--fs-header-select-w, 168px);
+  margin-left: auto;
+}
+
+/* Выпадающий список — шириной с поле, но не уже своих строк с галочкой */
+.dropdown {
+  min-width: max-content;
+}
+
+/* Обёртка групп: несёт переменную ширины, раскладку не меняет */
+.width {
+  display: contents;
+}
+
+/* Невидимые двойники поля и раскрытого списка: их ширина — по самой длинной строке
+   обоих списков (HeaderSelectWidth) */
+.ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.ghostField {
+  width: max-content;
+}
+
+/* Все строки — в одной ячейке сетки: ширина стопки — ширина самой длинной */
+.stack {
+  display: grid;
+}
+
+.stack > * {
+  grid-area: 1 / 1;
+}
+
+/* Качество в поле и в списке: название и значки HDR / AI в одну строку */
+.quality {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.qualityText {
+  white-space: nowrap;
+}
+
+/* Поле-кнопка списка качества: содержимое — по вертикали посередине, как текст у Select;
+   сжатое поле обрезает содержимое, как Select — текст */
+.qualityInput {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}

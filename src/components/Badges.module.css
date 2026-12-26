@@ -1,0 +1,37 @@
+/* Значки — кегль --fs-fz-badge (10 px на macOS, 11 на Windows)/600: рамка — border, цвет — по смыслу */
+.badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-size: var(--fs-fz-badge);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.badge[data-kind] {
+  border: 1px solid var(--fs-border);
+}
+
+/* AI-апскейл — предупреждение: детали дорисованы, а не из исходника. Конвертация — тем же
+   значком, буквой «C»: перекодирование, а не формат сайта. Подсказка
+   по наведению: значок ловит мышь сквозь содержимое строки */
+.badge[data-kind="ai"],
+.badge[data-kind="convert"] {
+  color: var(--fs-warning);
+  pointer-events: auto;
+}
+
+.badge[data-kind="plain"] {
+  color: var(--fs-dim);
+}
+
+/* Формат уже упал с DRM — тот же вид, что у AI: предупреждение, рамка */
+.badge[data-kind="drm"] {
+  padding: 0 3px;
+  color: var(--fs-warning);
+  pointer-events: auto;
+}

@@ -1,0 +1,159 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.primary {
+  height: var(--fs-button-h);
+  font-size: var(--fs-fz-body);
+  font-weight: 600;
+}
+
+.secondary {
+  height: var(--fs-button-h);
+  font-size: var(--fs-fz-body);
+  font-weight: 500;
+  border-color: var(--fs-border);
+}
+
+/* «Скачать» и папка — одна кнопка-тандем: одна заливка и одно скругление на двоих, между ними черта */
+.split {
+  display: flex;
+  align-items: stretch;
+  height: 52px;
+  border-radius: var(--fs-radius);
+  overflow: hidden;
+  background: var(--fs-button);
+}
+
+.split[data-disabled] {
+  background: var(--mantine-color-disabled);
+  box-shadow: inset 0 0 0 1px var(--mantine-color-disabled-border);
+}
+
+/* Левая часть — та же кнопка Mantine, но без своего скругления и фона: их держит тандем */
+.download {
+  flex: 1;
+  min-width: 0;
+  height: auto;
+  padding-inline: 16px;
+  border-radius: 0;
+}
+
+.split[data-disabled] .download {
+  background: transparent;
+}
+
+.downloadLabel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: 2px;
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+}
+
+/* Первая строка: «Скачать» и размер — через полтора пробела, парой по центру */
+.downloadTop {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.4em;
+  min-width: 0;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* Вторая строка — имя файла */
+.downloadName {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: var(--fs-fz-caption);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+/* Короткое имя («mov_bbb.mp4») — по центру, под «Скачать»; длинное и так во всю ширину */
+.file {
+  min-width: 0;
+  justify-content: center;
+}
+
+/* Папка — правая часть тандема: во всю высоту, черта только слева */
+.pick {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  border-left: 1px solid var(--fs-on-accent-divider);
+  color: var(--fs-on-accent);
+  transition: background-color 120ms ease;
+}
+
+.pick:hover:not(:disabled) {
+  background: var(--fs-button-hover);
+}
+
+.pick:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+/* «Скачать» ждёт причину — тандем серый, но папку сменить можно */
+.split[data-disabled] .pick {
+  border-left-color: var(--mantine-color-disabled-border);
+  color: var(--mantine-color-disabled-color);
+}
+
+.split[data-disabled] .pick:hover:not(:disabled) {
+  background: var(--fs-hover);
+  color: var(--fs-text);
+}
+
+.tip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tipPath {
+  opacity: 0.7;
+  overflow-wrap: anywhere;
+}
+
+/* Размер — без прозрачности (5.0:1): иерархию держит вес — 400 против 600 у «Скачать» */
+.size {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--fs-fz-small);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.cancelled {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-fz-small);
+  color: var(--fs-dim);
+  animation: fade-in 160ms ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

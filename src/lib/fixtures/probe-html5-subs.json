@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "media": {
+    "id": "index-1",
+    "title": "Lecture with captions (1)",
+    "duration": null,
+    "extractor": "HTML5MediaEmbed",
+    "webpage_url": "http://127.0.0.1:18911/index.html",
+    "domain": "127.0.0.1:18911",
+    "heatmap": [],
+    "chapters": [],
+    "subtitles": [
+      {
+        "lang": "en",
+        "name": null,
+        "auto": false
+      }
+    ],
+    "is_live": false,
+    "has_drm": false,
+    "file_stem": "Lecture with captions (1) [index-1]",
+    "language": null,
+    "sponsor_segments": []
+  },
+  "ladder": {
+    "video": [],
+    "audio": [],
+    "source_count": 1
+  },
+  "presets": {
+    "max_quality": {
+      "video": null,
+      "audio": null
+    },
+    "compact": {
+      "video": null,
+      "audio": null
+    }
+  },
+  "repairs": []
+}

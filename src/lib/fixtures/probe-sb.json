@@ -1,0 +1,743 @@
+{
+  "status": "ok",
+  "media": {
+    "id": "eDzmoroQosA",
+    "title": "Managing Expectations In Learning and Projects",
+    "duration": 429.0,
+    "extractor": "Youtube",
+    "webpage_url": "https://www.youtube.com/watch?v=eDzmoroQosA",
+    "domain": "youtube.com",
+    "heatmap": [],
+    "chapters": [
+      {
+        "start": 0.0,
+        "end": 53.0,
+        "title": "The intermediate plateau"
+      },
+      {
+        "start": 53.0,
+        "end": 104.0,
+        "title": "Managing expectations"
+      },
+      {
+        "start": 104.0,
+        "end": 155.0,
+        "title": "The final stretch"
+      },
+      {
+        "start": 155.0,
+        "end": 225.0,
+        "title": "Hours versus time"
+      },
+      {
+        "start": 225.0,
+        "end": 314.0,
+        "title": "Embracing setbacks"
+      },
+      {
+        "start": 314.0,
+        "end": 393.0,
+        "title": "Skillshare sponsorship"
+      },
+      {
+        "start": 393.0,
+        "end": 429.0,
+        "title": "Final thoughts"
+      }
+    ],
+    "subtitles": [
+      {
+        "lang": "en-orig",
+        "name": "English (Original)",
+        "auto": true
+      }
+    ],
+    "is_live": false,
+    "has_drm": false,
+    "file_stem": "Managing Expectations In Learning and Projects [eDzmoroQosA]",
+    "language": "en-US",
+    "sponsor_segments": [
+      {
+        "start": 316.80133,
+        "end": 393.49994,
+        "category": "sponsor"
+      }
+    ]
+  },
+  "ladder": {
+    "video": [
+      {
+        "height": 1440,
+        "width": 2560,
+        "fps": 60,
+        "hdr": false,
+        "upscaled": false,
+        "variants": [
+          {
+            "format_id": "308",
+            "codec": "vp9",
+            "codec_id": "vp9",
+            "bitrate": 4282.480130536131,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 229647997
+            },
+            "ext": "webm",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "400",
+            "codec": "av1",
+            "codec_id": "av01.0.08M.08",
+            "bitrate": 1915.49324009324,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 102718325
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          }
+        ]
+      },
+      {
+        "height": 1080,
+        "width": 1920,
+        "fps": 60,
+        "hdr": false,
+        "upscaled": false,
+        "variants": [
+          {
+            "format_id": "299",
+            "codec": "h264",
+            "codec_id": "avc1.640028",
+            "bitrate": 1802.7643076923077,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 96673236
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "303",
+            "codec": "vp9",
+            "codec_id": "vp9",
+            "bitrate": 1437.2721118881118,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 77073717
+            },
+            "ext": "webm",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "399",
+            "codec": "av1",
+            "codec_id": "av01.0.08M.08",
+            "bitrate": 724.2739393939395,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 38839190
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          }
+        ]
+      },
+      {
+        "height": 720,
+        "width": 1280,
+        "fps": 60,
+        "hdr": false,
+        "upscaled": false,
+        "variants": [
+          {
+            "format_id": "298",
+            "codec": "h264",
+            "codec_id": "avc1.640028",
+            "bitrate": 1090.0607552447552,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 58454508
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "302",
+            "codec": "vp9",
+            "codec_id": "vp9",
+            "bitrate": 822.6217995337995,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 44113094
+            },
+            "ext": "webm",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "398",
+            "codec": "av1",
+            "codec_id": "av01.0.08M.08",
+            "bitrate": 399.96870862470865,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 21448322
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          }
+        ]
+      },
+      {
+        "height": 480,
+        "width": 854,
+        "fps": 30,
+        "hdr": false,
+        "upscaled": false,
+        "variants": [
+          {
+            "format_id": "244",
+            "codec": "vp9",
+            "codec_id": "vp9",
+            "bitrate": 292.746013986014,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 15698505
+            },
+            "ext": "webm",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "135",
+            "codec": "h264",
+            "codec_id": "avc1.640028",
+            "bitrate": 220.51539393939396,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 11825138
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "397",
+            "codec": "av1",
+            "codec_id": "av01.0.08M.08",
+            "bitrate": 193.38114685314684,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 10370064
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          }
+        ]
+      },
+      {
+        "height": 360,
+        "width": 640,
+        "fps": 30,
+        "hdr": false,
+        "upscaled": false,
+        "variants": [
+          {
+            "format_id": "243",
+            "codec": "vp9",
+            "codec_id": "vp9",
+            "bitrate": 182.16441958041958,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 9768567
+            },
+            "ext": "webm",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "134",
+            "codec": "h264",
+            "codec_id": "avc1.640028",
+            "bitrate": 143.13730536130535,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 7675738
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "396",
+            "codec": "av1",
+            "codec_id": "av01.0.08M.08",
+            "bitrate": 117.68604195804195,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 6310914
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          }
+        ]
+      },
+      {
+        "height": 240,
+        "width": 426,
+        "fps": 30,
+        "hdr": false,
+        "upscaled": false,
+        "variants": [
+          {
+            "format_id": "242",
+            "codec": "vp9",
+            "codec_id": "vp9",
+            "bitrate": 88.81048018648019,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 4762462
+            },
+            "ext": "webm",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "133",
+            "codec": "h264",
+            "codec_id": "avc1.640028",
+            "bitrate": 73.96496037296036,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 3966371
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "395",
+            "codec": "av1",
+            "codec_id": "av01.0.08M.08",
+            "bitrate": 66.70314219114219,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 3576956
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          }
+        ]
+      },
+      {
+        "height": 144,
+        "width": 256,
+        "fps": 30,
+        "hdr": false,
+        "upscaled": false,
+        "variants": [
+          {
+            "format_id": "278",
+            "codec": "vp9",
+            "codec_id": "vp9",
+            "bitrate": 57.68928671328671,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 3093588
+            },
+            "ext": "webm",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "394",
+            "codec": "av1",
+            "codec_id": "av01.0.08M.08",
+            "bitrate": 36.10142657342657,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 1935939
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          },
+          {
+            "format_id": "160",
+            "codec": "h264",
+            "codec_id": "avc1.640028",
+            "bitrate": 33.589016317016316,
+            "bitrate_is_average": true,
+            "size": {
+              "kind": "exact",
+              "bytes": 1801211
+            },
+            "ext": "mp4",
+            "combined": false,
+            "upscaled": false
+          }
+        ]
+      }
+    ],
+    "audio": [
+      {
+        "format_id": "251-9",
+        "codec": "opus",
+        "codec_id": "opus",
+        "bitrate": 137.654,
+        "channels": 2,
+        "language": "en-US",
+        "size": {
+          "kind": "exact",
+          "bytes": 7374493
+        },
+        "tier": "medium",
+        "ext": "webm",
+        "original": true
+      },
+      {
+        "format_id": "140-9",
+        "codec": "aac",
+        "codec_id": "mp4a.40.2",
+        "bitrate": 129.485,
+        "channels": 2,
+        "language": "en-US",
+        "size": {
+          "kind": "exact",
+          "bytes": 6937453
+        },
+        "tier": "medium",
+        "ext": "m4a",
+        "original": true
+      },
+      {
+        "format_id": "250-9",
+        "codec": "opus",
+        "codec_id": "opus",
+        "bitrate": 70.579,
+        "channels": 2,
+        "language": "en-US",
+        "size": {
+          "kind": "exact",
+          "bytes": 3781110
+        },
+        "tier": "low",
+        "ext": "webm",
+        "original": true
+      },
+      {
+        "format_id": "251-3",
+        "codec": "opus",
+        "codec_id": "opus",
+        "bitrate": 151.14,
+        "channels": 2,
+        "language": "de-DE",
+        "size": {
+          "kind": "exact",
+          "bytes": 8098526
+        },
+        "tier": "medium",
+        "ext": "webm",
+        "original": false
+      },
+      {
+        "format_id": "250-2",
+        "codec": "opus",
+        "codec_id": "opus",
+        "bitrate": 77.59,
+        "channels": 2,
+        "language": "de-DE",
+        "size": {
+          "kind": "exact",
+          "bytes": 4157529
+        },
+        "tier": "low",
+        "ext": "webm",
+        "original": false
+      },
+      {
+        "format_id": "251-2",
+        "codec": "opus",
+        "codec_id": "opus",
+        "bitrate": 150.649,
+        "channels": 2,
+        "language": "es-US",
+        "size": {
+          "kind": "exact",
+          "bytes": 8072210
+        },
+        "tier": "medium",
+        "ext": "webm",
+        "original": false
+      },
+      {
+        "format_id": "250-3",
+        "codec": "opus",
+        "codec_id": "opus",
+        "bitrate": 77.852,
+        "channels": 2,
+        "language": "es-US",
+        "size": {
+          "kind": "exact",
+          "bytes": 4171553
+        },
+        "tier": "low",
+        "ext": "webm",
+        "original": false
+      },
+      {
+        "format_id": "251-6",
+        "codec": "opus",
+        "codec_id": "opus",
+        "bitrate": 154.898,
+        "channels": 2,
+        "language": "fr-FR",
+        "size": {
+          "kind": "exact",
+          "bytes": 8299854
+        },
+        "tier": "medium",
+        "ext": "webm",
+        "original": false
+      },
+      {
+        "format_id": "250-6",
+        "codec": "opus",
+        "codec_id": "opus",
+        "bitrate": 79.963,
+        "channels": 2,
+        "language": "fr-FR",
+        "size": {
+          "kind": "exact",
+          "bytes": 4284642
+        },
+        "tier": "low",
+        "ext": "webm",
+        "original": false
+      },
+      {
+        "format_id": "251-0",
+        "codec": "opus",
+        "codec_id": "opus",
+        "bitrate": 148.835,
+        "channels": 2,
+        "language": "hi",
+        "size": {
+          "kind": "exact",
+          "bytes": 7975003
+        },
+        "tier": "medium",
+        "ext": "webm",
+        "original": false
+      },
+      {
+        "format_id": "250-1",
+        "codec": "opus",
+        "codec_id": "opus",
+        "bitrate": 77.321,
+        "channels": 2,
+        "language": "hi",
+        "size": {
+          "kind": "exact",
+          "bytes": 4143109
+        },
+        "tier": "low",
+        "ext": "webm",
+        "original": false
+      },
+      {
+        "format_id": "251-8",
+        "codec": "opus",
+        "codec_id": "opus",
+        "bitrate": 159.207,
+        "channels": 2,
+        "language": "id",
+        "size": {
+          "kind": "exact",
+          "bytes": 8530739
+        },
+        "tier": "medium",
+        "ext": "webm",
+        "original": false
+      },
+      {
+        "format_id": "250-8",
+        "codec": "opus",
+        "codec_id": "opus",
+        "bitrate": 81.871,
+        "channels": 2,
+        "language": "id",
+        "size": {
+          "kind": "exact",
+          "bytes": 4386867
+        },
+        "tier": "low",
+        "ext": "webm",
+        "original": false
+      },
+      {
+        "format_id": "251-7",
+        "codec": "opus",
+        "codec_id": "opus",
+        "bitrate": 156.522,
+        "channels": 2,
+        "language": "it",
+        "size": {
+          "kind": "exact",
+          "bytes": 8386869
+        },
+        "tier": "medium",
+        "ext": "webm",
+        "original": false
+      },
+      {
+        "format_id": "250-7",
+        "codec": "opus",
+        "codec_id": "opus",
+        "bitrate": 80.943,
+        "channels": 2,
+        "language": "it",
+        "size": {
+          "kind": "exact",
+          "bytes": 4337151
+        },
+        "tier": "low",
+        "ext": "webm",
+        "original": false
+      },
+      {
+        "format_id": "251-5",
+        "codec": "opus",
+        "codec_id": "opus",
+        "bitrate": 153.189,
+        "channels": 2,
+        "language": "ja",
+        "size": {
+          "kind": "exact",
+          "bytes": 8208277
+        },
+        "tier": "medium",
+        "ext": "webm",
+        "original": false
+      },
+      {
+        "format_id": "250-5",
+        "codec": "opus",
+        "codec_id": "opus",
+        "bitrate": 79.835,
+        "channels": 2,
+        "language": "ja",
+        "size": {
+          "kind": "exact",
+          "bytes": 4277801
+        },
+        "tier": "low",
+        "ext": "webm",
+        "original": false
+      },
+      {
+        "format_id": "251-4",
+        "codec": "opus",
+        "codec_id": "opus",
+        "bitrate": 152.612,
+        "channels": 2,
+        "language": "pl",
+        "size": {
+          "kind": "exact",
+          "bytes": 8177363
+        },
+        "tier": "medium",
+        "ext": "webm",
+        "original": false
+      },
+      {
+        "format_id": "250-4",
+        "codec": "opus",
+        "codec_id": "opus",
+        "bitrate": 78.862,
+        "channels": 2,
+        "language": "pl",
+        "size": {
+          "kind": "exact",
+          "bytes": 4225677
+        },
+        "tier": "low",
+        "ext": "webm",
+        "original": false
+      },
+      {
+        "format_id": "251-1",
+        "codec": "opus",
+        "codec_id": "opus",
+        "bitrate": 148.994,
+        "channels": 2,
+        "language": "pt-BR",
+        "size": {
+          "kind": "exact",
+          "bytes": 7983520
+        },
+        "tier": "medium",
+        "ext": "webm",
+        "original": false
+      },
+      {
+        "format_id": "250-0",
+        "codec": "opus",
+        "codec_id": "opus",
+        "bitrate": 77.264,
+        "channels": 2,
+        "language": "pt-BR",
+        "size": {
+          "kind": "exact",
+          "bytes": 4140042
+        },
+        "tier": "low",
+        "ext": "webm",
+        "original": false
+      }
+    ],
+    "source_count": 107
+  },
+  "presets": {
+    "max_quality": {
+      "video": "308",
+      "audio": "251-9"
+    },
+    "compact": {
+      "video": "399",
+      "audio": "251-9"
+    }
+  },
+  "repairs": []
+}

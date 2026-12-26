@@ -1,0 +1,5 @@
+.line {
+  font-size: var(--fs-fz-small);
+  line-height: 1.4;
+  color: var(--fs-dim);
+}

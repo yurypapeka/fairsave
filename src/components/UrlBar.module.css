@@ -1,0 +1,123 @@
+.wrap {
+  position: relative;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+}
+
+.field {
+  height: var(--fs-url-h);
+  border-color: var(--fs-border);
+  background: var(--fs-surface);
+  font-size: var(--fs-fz-body);
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease,
+    box-shadow 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Поле посередине окна (пустое окно, чтение ссылки) — с тенью; под фразой отказа, вплотную
+   под полем, — без неё. Пришла форма — тень гаснет за те же 320 мс, что у распорки .lift
+   (App.module.css). Тень — токен темы Mantine md, как у Paper с shadow="md" */
+.field[data-alone] {
+  box-shadow: var(--mantine-shadow-md);
+}
+
+.field:focus,
+.field:focus-within {
+  background: var(--fs-bg);
+  border-color: var(--fs-accent);
+}
+
+/* Короткий адрес вне фокуса кончается многоточием, а не обрубком буквы. Плейсхолдер
+   тоже: «Вставьте или перетащите ссылку» на Windows рядом с шестерёнкой и Ctrl+V при
+   ширине окна 360 — 225 px текста на 182 px места */
+.field[data-short],
+.field:placeholder-shown {
+  text-overflow: ellipsis;
+}
+
+/* data-* у TextInput Mantine достаются самому <input> (useInputProps: rest → Input),
+   поэтому и подсветка перетаскивания — на нём */
+.field[data-drag] {
+  border-color: var(--fs-accent);
+  background: var(--fs-accent-soft);
+}
+
+/* Отказ чтения ссылки — состояние error у TextInput Mantine (data-error): рамка цвета
+   отказа и в фокусе. Mantine красит в цвет ошибки и текст со значками — их оставляем
+   своими: красная ссылка читалась бы опечаткой в ней самой */
+[data-mantine-color-scheme] .input .wrapper[data-error] {
+  --input-color: var(--fs-text);
+  --input-section-color: var(--fs-dim);
+}
+
+.field[data-error],
+.field[data-error]:focus,
+.field[data-error]:focus-within {
+  border-color: var(--fs-danger);
+}
+
+.field[data-error][data-tone="warning"],
+.field[data-error][data-tone="warning"]:focus,
+.field[data-error][data-tone="warning"]:focus-within {
+  border-color: var(--fs-warning);
+}
+
+.field[data-disabled],
+.field:disabled {
+  opacity: 0.6;
+}
+
+/* Во время загрузки поле только для чтения и не притворяется редактируемым:
+   текст тусклый, без рамки фокуса и отклика на наведение */
+.field:read-only {
+  color: var(--fs-dim);
+  cursor: default;
+}
+
+.field:read-only:focus,
+.field:read-only:focus-within {
+  background: var(--fs-surface);
+  border-color: var(--fs-border);
+  outline: none;
+}
+
+/* ⌘V — правый край самого поля: во всю высоту внутри рамки (секция Mantine стоит в
+   1 px от неё и повторяет скругление поля справа), черта только слева */
+.paste {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-left: 1px solid var(--fs-border);
+  border-radius: inherit;
+  font-size: var(--fs-fz-small);
+  font-weight: 500;
+  color: var(--fs-dim);
+  white-space: nowrap;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.paste:hover {
+  background: var(--fs-hover);
+  color: var(--fs-text);
+}
+
+/* Чтение ссылки: индикатор слева от крестика (крестик — отмена) */
+.busy {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}

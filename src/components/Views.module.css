@@ -1,0 +1,164 @@
+/* Экраны чтения ссылки, прогресса, «Готово» и настройки */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Чтение ссылки: под полем посередине окна — по центру */
+.probing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.probing .statusLine {
+  justify-content: center;
+}
+
+.probing .repairTrack {
+  width: 100%;
+}
+
+.statusLine {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: var(--fs-fz-small);
+  line-height: 1.4;
+  color: var(--fs-dim);
+}
+
+.statusLine svg {
+  flex: none;
+}
+
+/* Полоса починки под строкой (2 px), не шире 300 px: она про строку, а не про окно */
+.repairTrack {
+  max-width: 300px;
+  margin-top: 2px;
+  background: var(--fs-surface);
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--fs-fz-small);
+  color: var(--fs-dim);
+  min-width: 0;
+}
+
+.summaryHead {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.summaryFile {
+  display: flex;
+  min-width: 0;
+  color: var(--fs-text);
+}
+
+.overall {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.progressRoot {
+  background: var(--fs-surface);
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--fs-fz-small);
+  color: var(--fs-dim);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.stats > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.percent {
+  color: var(--fs-text);
+  font-weight: 500;
+}
+
+/* «Готово»: всё по центру столбиком */
+.done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 20px 16px;
+  border-radius: var(--fs-radius);
+  background: var(--fs-surface);
+  text-align: center;
+}
+
+.doneIcon {
+  flex: none;
+  margin-bottom: 6px;
+  color: var(--fs-success);
+}
+
+.doneTitle {
+  font-size: var(--fs-fz-body);
+  font-weight: 600;
+  color: var(--fs-text);
+}
+
+/* Путь целиком: переносится, а не обрезается */
+.donePath {
+  max-width: 100%;
+  font-size: var(--fs-fz-body);
+  line-height: 1.35;
+  color: var(--fs-text);
+  overflow-wrap: anywhere;
+}
+
+.doneMeta {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 4px;
+  font-size: var(--fs-fz-small);
+  color: var(--fs-dim);
+  white-space: nowrap;
+}
+
+.sep {
+  flex: none;
+  color: var(--fs-dim);
+}
+
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  font-size: var(--fs-fz-small);
+  line-height: 1.4;
+  color: var(--fs-dim);
+}
+
+.note svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.noteOk {
+  color: var(--fs-success);
+}

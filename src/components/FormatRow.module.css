@@ -1,0 +1,118 @@
+/* Каждая строка — ровно 32 px, выбранная тоже: кнопка-радио под
+   ней во всю площадь, содержимое сверху пропускает клики насквозь */
+.rowWrap {
+  position: relative;
+  height: var(--fs-row-h);
+  border-radius: var(--fs-row-radius);
+  transition: background-color 120ms ease;
+}
+
+.rowWrap[data-selected] {
+  background: var(--fs-accent-soft);
+}
+
+.hit {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0 !important;
+  border-radius: var(--fs-row-radius);
+  background: transparent !important;
+}
+
+.hit:hover {
+  background: var(--fs-hover) !important;
+}
+
+.rowWrap[data-selected] .hit:hover {
+  background: transparent !important;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  padding: 0 8px;
+  color: var(--fs-text);
+  font-size: var(--fs-fz-body);
+  pointer-events: none;
+}
+
+.indicator {
+  flex: none;
+}
+
+/* Подпись и значки — колонка не уже 60 px: битрейт звука начинается с одного x во всех
+   строках, и подписи кодеков видео стоят той же колонкой */
+.labelCol {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 60px;
+}
+
+.label {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.bitrate {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-fz-small);
+  color: var(--fs-dim);
+}
+
+.size {
+  flex: none;
+  margin-left: auto;
+  padding-left: 8px;
+  font-size: var(--fs-fz-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--fs-text);
+  white-space: nowrap;
+}
+
+.rowWrap:not([data-selected]) .size {
+  color: var(--fs-dim);
+}
+
+/* ⓘ: подробности строки по наведению; место держится и у строк без подсказки — размеры стоят колонкой */
+.infoSlot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  margin-left: -2px;
+}
+
+.info {
+  display: flex;
+  color: var(--fs-faint);
+  pointer-events: auto;
+  cursor: default;
+  transition: color 120ms ease;
+}
+
+.rowWrap:hover .info,
+.rowWrap[data-selected] .info {
+  color: var(--fs-dim);
+}
+
+.info:hover {
+  color: var(--fs-text) !important;
+}
+
+.infoTip {
+  display: block;
+  font-size: var(--fs-fz-small);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}

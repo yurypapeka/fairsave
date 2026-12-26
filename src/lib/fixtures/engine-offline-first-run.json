@@ -1,0 +1,37 @@
+{
+  "rev": 38,
+  "ytdlp_version": "2026.12.12",
+  "channel": "stable",
+  "update": {
+    "phase": "updated",
+    "from": null,
+    "to": "2026.12.12"
+  },
+  "components": [
+    {
+      "name": "ffmpeg",
+      "version": null,
+      "phase": {
+        "phase": "failed",
+        "reason": "network",
+        "message": "all sources failed: http://127.0.0.1:8775/tools-manifest.json: network: error sending request for url (http://127.0.0.1:8775/tools-manifest.json)"
+      },
+      "license": null,
+      "source_url": null
+    },
+    {
+      "name": "deno",
+      "version": null,
+      "phase": {
+        "phase": "failed",
+        "reason": "network",
+        "message": "all sources failed: http://127.0.0.1:8775/tools-manifest.json: network: error sending request for url (http://127.0.0.1:8775/tools-manifest.json)"
+      },
+      "license": null,
+      "source_url": null
+    }
+  ],
+  "app_update": {
+    "phase": "off"
+  }
+}
