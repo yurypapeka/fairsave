@@ -492,16 +492,11 @@ fn assign_originals(rows: Vec<(AudioRow, Marks)>) -> Vec<AudioRow> {
 /// битрейта и размера (HLS 233/234) при DASH того же языка, повторы по (оригинал, язык,
 /// ступень, каналы). Оригинал — первым: пресеты берут первую строку.
 fn dedupe_audio(rows: &mut Vec<AudioRow>) {
-    // DRC убираем, только если есть не-DRC близнец
-    let plain: Vec<String> =
-        rows.iter().filter(|r| !r.format_id.contains("-drc")).map(|r| r.format_id.clone()).collect();
-    rows.retain(|r| {
-        if let Some(base) = r.format_id.strip_suffix("-drc") {
-            !plain.iter().any(|p| p == base)
-        } else {
-            true
-        }
-    });
+    // DRC убираем, только если есть не-DRC близнец: у ролика с дубляжом это `251-9`, а не `251`
+    let drc = |r: &AudioRow| r.format_id.ends_with("-drc");
+    let twin = |r: &AudioRow| (r.format_id.split('-').next().map(str::to_owned), r.original, r.language.clone());
+    let plain: Vec<_> = rows.iter().filter(|r| !drc(r)).map(twin).collect();
+    rows.retain(|r| !drc(r) || !plain.contains(&twin(r)));
 
     let known: Vec<(bool, Option<String>)> =
         rows.iter().filter(|r| r.bitrate.is_some()).map(|r| (r.original, r.language.clone())).collect();
@@ -861,6 +856,27 @@ mod tests {
             "DRC-дубли не должны попадать в список: {:?}",
             l.audio.iter().map(|a| &a.format_id).collect::<Vec<_>>()
         );
+    }
+
+    #[test]
+    fn у_ролика_с_дубляжом_оригинал_не_drc() {
+        // eDzmoroQosA: оригинал — 251-9 и 140-9, а их DRC-двойники чуть «толще» и побеждали в своей ступени
+        let fmts = json!([
+            {"format_id": "250-drc", "ext": "webm", "vcodec": "none", "acodec": "opus", "tbr": 70.714, "abr": 70.714, "audio_channels": 2, "filesize": 3788358, "language": "en-US", "language_preference": 10, "format_note": "English (US) original (default), low, DRC", "url": "http://x"},
+            {"format_id": "140-drc", "ext": "m4a", "vcodec": "none", "acodec": "mp4a.40.2", "tbr": 129.485, "abr": 129.485, "audio_channels": 2, "filesize": 6937453, "language": "en-US", "language_preference": 10, "format_note": "English (US) original (default), medium, DRC", "url": "http://x"},
+            {"format_id": "251-drc", "ext": "webm", "vcodec": "none", "acodec": "opus", "tbr": 137.827, "abr": 137.827, "audio_channels": 2, "filesize": 7383807, "language": "en-US", "language_preference": 10, "format_note": "English (US) original (default), medium, DRC", "url": "http://x"},
+            {"format_id": "140-0", "ext": "m4a", "vcodec": "none", "acodec": "mp4a.40.2", "tbr": 129.486, "abr": 129.486, "audio_channels": 2, "filesize": 6938636, "language": "de-DE", "language_preference": -1, "format_note": "German (DE), medium", "url": "http://x"},
+            {"format_id": "140-9", "ext": "m4a", "vcodec": "none", "acodec": "mp4a.40.2", "tbr": 129.485, "abr": 129.485, "audio_channels": 2, "filesize": 6937453, "language": "en-US", "language_preference": 10, "format_note": "English (US) original (default), medium", "url": "http://x"},
+            {"format_id": "250-9", "ext": "webm", "vcodec": "none", "acodec": "opus", "tbr": 70.579, "abr": 70.579, "audio_channels": 2, "filesize": 3781110, "language": "en-US", "language_preference": 10, "format_note": "English (US) original (default), low", "url": "http://x"},
+            {"format_id": "251-3", "ext": "webm", "vcodec": "none", "acodec": "opus", "tbr": 151.14, "abr": 151.14, "audio_channels": 2, "filesize": 8098526, "language": "de-DE", "language_preference": -1, "format_note": "German (DE), medium", "url": "http://x"},
+            {"format_id": "251-9", "ext": "webm", "vcodec": "none", "acodec": "opus", "tbr": 137.654, "abr": 137.654, "audio_channels": 2, "filesize": 7374493, "language": "en-US", "language_preference": 10, "format_note": "English (US) original (default), medium", "url": "http://x"},
+            {"format_id": "299", "ext": "mp4", "vcodec": "avc1.64002A", "acodec": "none", "height": 1080, "width": 1920, "fps": 60, "tbr": 1804.589, "abr": 0, "filesize": 96673236, "format_note": "1080p60", "url": "http://x"},
+            {"format_id": "303", "ext": "webm", "vcodec": "vp9", "acodec": "none", "height": 1080, "width": 1920, "fps": 60, "tbr": 1438.727, "abr": 0, "filesize": 77073717, "format_note": "1080p60", "url": "http://x"}
+        ]);
+        let l = collapse(&fmts, Some(428.0));
+        let original: Vec<&str> = l.audio.iter().filter(|a| a.original).map(|a| a.format_id.as_str()).collect();
+        assert_eq!(original, ["251-9", "140-9", "250-9"]);
+        assert_eq!(l.presets().max_quality.audio.as_deref(), Some("251-9"));
     }
 
     #[test]
