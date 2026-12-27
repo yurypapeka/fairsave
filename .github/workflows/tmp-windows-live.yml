@@ -1,4 +1,4 @@
-# Временный: живая проверка на Windows. В main не попадёт.
+# Временный: значок в панели задач Windows. В main не попадёт.
 name: tmp-windows-live
 on:
   push:
@@ -10,10 +10,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [windows-2025, windows-11-arm]
-    name: ${{ matrix.runner }}
-    runs-on: ${{ matrix.runner }}
-    timeout-minutes: 45
+        variant: [plain, big, notify, wait, control-first]
+    name: ${{ matrix.variant }}
+    runs-on: windows-2025
+    timeout-minutes: 12
     permissions:
       contents: read
       actions: read
@@ -24,19 +24,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: The latest test builds
+      - name: The first test build
         env:
           GH_TOKEN: ${{ github.token }}
-          NAME: live-${{ matrix.runner }}
-        run: |
-          id=$(gh run list --workflow tmp-windows-build.yml --branch first-release --status success --limit 1 --json databaseId --jq '.[0].databaseId')
-          gh run download "$id" -n "$NAME" -D live
-          ls live
-      - run: node scripts/tmp-live3.mjs
+        run: gh run download 52116176366 -n live-windows-2025 -D live
+      - run: node scripts/tmp-live4.mjs "$VARIANT"
+        env:
+          VARIANT: ${{ matrix.variant }}
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: shots-${{ matrix.runner }}
+          name: icon-${{ matrix.variant }}
           path: shots/
           if-no-files-found: warn
           overwrite: true
