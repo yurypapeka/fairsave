@@ -71,9 +71,7 @@ mod edge {
             for i in (0..count).rev() {
                 let mut name = PWSTR::null();
                 items.GetValueAtIndex(i)?.Name(&mut name)?;
-                let name = take_pwstr(name);
-                eprintln!("[tmp-menu] {name}");
-                if !EDITING.contains(&name.as_str()) {
+                if !EDITING.contains(&take_pwstr(name).as_str()) {
                     items.RemoveValueAtIndex(i)?;
                 }
             }

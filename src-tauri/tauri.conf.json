@@ -51,7 +51,8 @@
       "nsis": {
         "languages": ["English", "Russian"],
         "installerIcon": "icons/icon.ico",
-        "uninstallerIcon": "icons/icon.ico"
+        "uninstallerIcon": "icons/icon.ico",
+        "installerHooks": "windows/hooks.nsh"
       }
     },
     "macOS": {

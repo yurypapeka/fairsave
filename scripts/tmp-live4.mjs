@@ -44,29 +44,50 @@ const control = async () => {
   const to = join(process.env.LOCALAPPDATA, "Control");
   mkdirSync(to, { recursive: true });
   cpSync("C:\\Program Files\\7-Zip", to, { recursive: true });
-  ps(`$s = (New-Object -ComObject WScript.Shell).CreateShortcut("$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\Control.lnk"); $s.TargetPath = "${join(to, "7zFM.exe")}"; $s.Save()`);
+  ps(
+    `$s = (New-Object -ComObject WScript.Shell).CreateShortcut("$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\Control.lnk"); $s.TargetPath = "${join(to, "7zFM.exe")}"; $s.Save()`,
+  );
   spawn(join(to, "7zFM.exe"), [], { stdio: "ignore" });
   await sleep(4000);
   shot("control");
 };
 const install = () => {
-  execFileSync(join(live, readdirSync(live).find((f) => f.endsWith("-setup.exe") && f.includes("0.1.0"))), ["/S"]);
+  execFileSync(
+    join(
+      live,
+      readdirSync(live).find((f) => f.endsWith("-setup.exe") && f.includes("0.1.0")),
+    ),
+    ["/S"],
+  );
   log("поставлено");
 };
 log(`проводник запущен: ${ps("(Get-Process explorer | Select-Object -First 1).StartTime")}, сейчас ${ps("Get-Date")}`);
 
 if (variant === "control-first") await control();
-const links = [`$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\FairSave QA.lnk`, `$env:USERPROFILE\\Desktop\\FairSave QA.lnk`];
+const links = [
+  `$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\FairSave QA.lnk`,
+  `$env:USERPROFILE\\Desktop\\FairSave QA.lnk`,
+];
 if (variant === "passive") {
   // Как «Готово» с галочкой «Запустить»: приложение запускает сам установщик
-  execFileSync(join(live, readdirSync(live).find((f) => f.endsWith("-setup.exe") && f.includes("0.1.0"))), ["/P", "/R"], { env });
+  execFileSync(
+    join(
+      live,
+      readdirSync(live).find((f) => f.endsWith("-setup.exe") && f.includes("0.1.0")),
+    ),
+    ["/P", "/R"],
+    { env },
+  );
   log("поставлено и запущено установщиком");
 } else {
   install();
 }
 if (variant.startsWith("wait")) await sleep(1000 * (Number(variant.slice(4)) || 30));
 if (variant === "relink")
-  for (const l of links) ps(`$s = (New-Object -ComObject WScript.Shell).CreateShortcut("${l}"); $p = $s.TargetPath; Remove-Item "${l}"; $n = (New-Object -ComObject WScript.Shell).CreateShortcut("${l}"); $n.TargetPath = '${exe}'; $n.Save(); "$p"`);
+  for (const l of links)
+    ps(
+      `$s = (New-Object -ComObject WScript.Shell).CreateShortcut("${l}"); $p = $s.TargetPath; Remove-Item "${l}"; $n = (New-Object -ComObject WScript.Shell).CreateShortcut("${l}"); $n.TargetPath = '${exe}'; $n.Save(); "$p"`,
+    );
 if (variant === "flush")
   ps(`Add-Type -Namespace W -Name S -MemberDefinition '[DllImport("shell32.dll", CharSet = CharSet.Unicode)] public static extern void SHChangeNotify(int e, uint f, string a, IntPtr b);'
     foreach ($l in "${links[0]}", "${links[1]}") { [W.S]::SHChangeNotify(2, 0x1005, $l, [IntPtr]::Zero); [W.S]::SHChangeNotify(0x2000, 0x1005, $l, [IntPtr]::Zero) }`);

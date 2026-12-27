@@ -5,8 +5,8 @@ A desktop app for downloading video and audio from YouTube and
 [yt-dlp](https://github.com/yt-dlp/yt-dlp) supports. macOS 12.3+ and Windows. There is no sign-in yet, so sites that
 need one, such as Vimeo and Reddit, don't work.
 
-> Early development, no releases yet. It is tested on macOS; Windows support is written but hasn't run on a real
-> machine yet.
+> Early development. It is tested on macOS; on Windows it has only run on GitHub's test machines so far (Windows Server
+> 2025 and Windows 11 on ARM).
 
 ## What it does differently
 
