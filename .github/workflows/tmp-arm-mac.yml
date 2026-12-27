@@ -1,0 +1,31 @@
+# Временный: собранное на Intel — на ARM-Mac. В main не попадёт.
+name: tmp-arm-mac
+on:
+  push:
+    branches: [first-release]
+    paths: [.github/workflows/tmp-arm-mac.yml]
+permissions: {}
+jobs:
+  try:
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [1, 2, 3]
+    runs-on: macos-26
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 52124822436 -n macos -D app
+      - run: node scripts/smoke.mjs app screens
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: arm-${{ matrix.n }}
+          path: screens/
+          overwrite: true
