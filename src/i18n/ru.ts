@@ -179,6 +179,7 @@ export const ru: Record<MessageKey, string> = {
   "details.show": "Журнал ошибок",
   "details.copy": "Скопировать",
   "details.copied": "Скопировано",
+  "report.problem": "Сообщить о проблеме",
 
   // настройки
   "settings.title": "Настройки",
@@ -215,6 +216,7 @@ export const ru: Record<MessageKey, string> = {
   "about.app": "FairSave {version}",
   "about.source": "Исходный код",
   "about.licenses": "Лицензии",
+  "about.libraries": "Библиотеки приложения",
   "about.loading": "Читаю тексты лицензий…",
   "about.failed": "Не удалось прочитать тексты лицензий",
   "about.note.license": "Лицензия",

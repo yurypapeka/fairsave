@@ -18,7 +18,9 @@
       "allow": [
         { "url": "https://github.com/*" },
         { "url": "https://ffmpeg.org/*" },
-        { "url": "https://buymeacoffee.com/*" }
+        { "url": "https://buymeacoffee.com/*" },
+        { "url": "https://crates.io/*" },
+        { "url": "https://www.npmjs.com/*" }
       ]
     }
   ]

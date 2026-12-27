@@ -148,8 +148,13 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* У составной лицензии («ISC AND (Apache-2.0 OR ISC) AND …») имя важнее её хвоста */
 .licenseId {
-  flex: none;
+  flex: 0 1 auto;
+  max-width: 55%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: var(--fs-fz-caption);
   color: var(--fs-dim);
 }

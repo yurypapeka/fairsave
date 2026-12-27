@@ -10,6 +10,7 @@ import { formatTimecode } from "../lib/format";
 import { audioLabel, resolutionLabel } from "../lib/labels";
 import { usePlatform } from "../lib/platform";
 import { type ProblemAction, type ProblemTone, describeProblem, logOf } from "../lib/problem";
+import { reportProblem } from "../lib/report";
 import { type MessageKey, useI18n } from "../i18n";
 import { selectedLabel } from "../state/form";
 import type { ProblemState } from "../state/machine";
@@ -107,15 +108,18 @@ export function ProblemView({
         <Collapse expanded={screen.detailsOpen} transitionDuration={150}>
           <div className={classes.detailBox}>
             <pre data-selectable>{log}</pre>
-            <CopyButton value={log} timeout={1500}>
-              {({ copied, copy }) => (
-                <Tooltip label={copied ? t("details.copied") : t("details.copy")}>
-                  <UnstyledButton className={classes.detailCopy} onClick={copy} aria-label={t("details.copy")}>
-                    {copied ? <IconCheck size={14} /> : <IconCopy size={14} />}
-                  </UnstyledButton>
-                </Tooltip>
-              )}
-            </CopyButton>
+            <div className={classes.detailActions}>
+              <LinkButton onClick={() => void reportProblem(engine, screen)}>{t("report.problem")}</LinkButton>
+              <CopyButton value={log} timeout={1500}>
+                {({ copied, copy }) => (
+                  <Tooltip label={copied ? t("details.copied") : t("details.copy")}>
+                    <UnstyledButton className={classes.detailCopy} onClick={copy} aria-label={t("details.copy")}>
+                      {copied ? <IconCheck size={14} /> : <IconCopy size={14} />}
+                    </UnstyledButton>
+                  </Tooltip>
+                )}
+              </CopyButton>
+            </div>
           </div>
         </Collapse>
       )}

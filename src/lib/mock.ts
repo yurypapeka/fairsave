@@ -597,6 +597,7 @@ export function createMockBackend(opts: MockOptions): Backend {
       window.open(url, "_blank", "noopener");
     },
     appVersion: async () => pkg.version,
+    systemVersion: async () => (opts.os === "windows" ? "Windows 10.0.26100 x86_64" : "macOS 27.2.0 aarch64"),
     async probe(url, probeId, sponsorblock, onEvent: (e: ProbeEvent) => void) {
       const { response, ms } = probeFor(url, opts.os);
       // Как бэкенд: SponsorBlock не спрашивали — вставок нет (contract: MediaInfo.sponsor_segments)

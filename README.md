@@ -20,6 +20,19 @@ need one, such as Vimeo and Reddit, don't work.
 - **Trimming** with chapters and subtitles cut to the section, SponsorBlock segments as chapters, a free-space check
   before the download starts.
 
+## Installing
+
+Take the latest version from [Releases](https://github.com/yurypapeka/fairsave/releases/latest): the `.dmg` for macOS,
+the `-setup.exe` for Windows (`x64` for most PCs, `arm64` for ARM ones). FairSave has no paid Apple or Microsoft
+certificate, so the system stops it the first time:
+
+- **macOS:** drag FairSave to Applications and open it, then go to System Settings → Privacy & Security and click
+  "Open Anyway".
+- **Windows:** in the SmartScreen window click "More info", then "Run anyway". If Smart App Control is on, Windows
+  blocks FairSave and the tools it downloads.
+
+After that it updates itself; you can turn that off in Settings.
+
 ## How it works
 
 A Tauri 2 app: React and Mantine for the window, Rust for everything else. The tools aren't bundled:
@@ -46,6 +59,13 @@ cd src-tauri && cargo test
 `depctl` runs the same engine from a terminal, e.g. `cargo run --bin depctl -- probe <url>`. Developer notes, in
 Russian: [CLAUDE.md](CLAUDE.md).
 
+Checks run on macOS and Windows for every push. A release is built by the `release` workflow: the version comes from
+`src-tauri/Cargo.toml`, the notes from [CHANGELOG.md](CHANGELOG.md).
+
+## Something doesn't work?
+
+Settings → "Report a problem" opens an issue with the versions filled in; the link under an error log adds the log too.
+
 ## Security
 
 Found a vulnerability? Report it privately: the Security tab of this repository, "Report a vulnerability".
@@ -58,6 +78,8 @@ FairSave is free. If it saved you time, you can [buy me a coffee](https://buymea
 
 Copyright © 2026 Yury Papeka. FairSave is free software under the [GNU General Public License v3.0 or later](LICENSE).
 The FairSave name and icon aren't covered by it: a fork needs its own.
+
+The libraries inside the app and their licenses are listed in Settings → "About and licenses".
 
 yt-dlp, FFmpeg and Deno aren't part of the app: it downloads them on first launch and runs them as separate programs.
 Their licenses: yt-dlp, the Unlicense (its official builds include GPL components); FFmpeg, LGPL (2.1 or later on

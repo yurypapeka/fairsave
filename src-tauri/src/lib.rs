@@ -18,6 +18,7 @@ pub mod selfupdate;
 pub mod settings;
 pub mod siteicon;
 pub mod supply;
+pub mod system;
 #[cfg(test)]
 pub(crate) mod testutil;
 pub mod tools;
@@ -111,6 +112,12 @@ async fn site_icon(svc: Svc<'_>, domain: String) -> Result<Option<String>, Strin
 async fn licenses(svc: Svc<'_>) -> Result<Vec<LicenseInfo>, String> {
     let svc = svc.inner().clone();
     off_main(move || svc.licenses()).await
+}
+
+/// Для «Сообщить о проблеме».
+#[tauri::command]
+fn system_version() -> String {
+    system::version()
 }
 
 #[tauri::command]
@@ -274,6 +281,7 @@ pub fn run() {
             settings_load,
             settings_save,
             licenses,
+            system_version,
             site_icon,
             probe,
             download,

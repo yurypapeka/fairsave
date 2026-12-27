@@ -1,11 +1,12 @@
 // Настройки — лист на всё окно со стрелкой «назад». Внутри — второй лист «О программе и
 // лицензии»: та же стрелка ведёт назад к настройкам, а не закрывает их.
 import { ActionIcon, Drawer, Loader, Radio, SegmentedControl, Stack, Tooltip, UnstyledButton } from "@mantine/core";
-import { IconChevronLeft, IconChevronRight, IconInfoCircle, IconRefresh } from "@tabler/icons-react";
+import { IconArrowUpRight, IconChevronLeft, IconChevronRight, IconInfoCircle, IconRefresh } from "@tabler/icons-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { EngineStatus } from "../lib/contract";
 import { type CheckOutcome, engineBusy } from "../lib/engine";
 import { usePlatform } from "../lib/platform";
+import { reportProblem } from "../lib/report";
 import { useRunning } from "../lib/running";
 import { type DefaultChoice, updateSettings, useSettings } from "../lib/settings";
 import { type Lang, type MessageKey, useI18n } from "../i18n";
@@ -279,6 +280,10 @@ export function SettingsDrawer({
               <UnstyledButton className={classes.navRow} onClick={() => setPage("about")}>
                 <span>{t("settings.about")}</span>
                 <IconChevronRight size={16} stroke={1.8} className={classes.navChevron} />
+              </UnstyledButton>
+              <UnstyledButton className={classes.navRow} onClick={() => void reportProblem(engine)}>
+                <span>{t("report.problem")}</span>
+                <IconArrowUpRight size={16} stroke={1.8} className={classes.navChevron} />
               </UnstyledButton>
             </div>
           </Stack>

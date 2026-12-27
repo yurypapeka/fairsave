@@ -1,0 +1,24 @@
+name: Problem
+description: Something doesn't work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: In English or Russian. If you can share the link, add it. Issues are public.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: FairSave, system, yt-dlp, ffmpeg, Deno
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Error log
+      description: Link parameters, IP addresses and your home folder are already removed. It may still name the video.
+      render: text
