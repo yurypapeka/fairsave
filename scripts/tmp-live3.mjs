@@ -13,7 +13,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const t0 = Date.now();
 const log = (...a) => console.log(`[${((Date.now() - t0) / 1000).toFixed(1)}]`, ...a);
 const ps = (script) => {
-  const r = spawnSync("powershell", ["-NoProfile", "-Command", script], { encoding: "utf8" });
+  const r = spawnSync("powershell", ["-NoProfile", "-Command", script], { encoding: "utf8", timeout: 25_000 });
+  if (r.error) log(`ps: ${r.error.message}`);
   if (r.stderr?.trim()) console.log(`      ps: ${r.stderr.trim().split(/\r?\n/)[0]}`);
   return r.stdout?.trim();
 };
@@ -38,6 +39,13 @@ const click = (x, y, { right = false, times = 1 } = {}) =>
   ps(`${user32}
     [void][W.U]::SetCursorPos($r.L + ${x}, $r.T + ${y})
     1..${times} | ForEach-Object { [W.U]::mouse_event(${right ? 8 : 2}, 0, 0, 0, [UIntPtr]::Zero); [W.U]::mouse_event(${right ? 16 : 4}, 0, 0, 0, [UIntPtr]::Zero) }`);
+
+log(`окна: ${ps(`Get-Process | Where-Object { $_.MainWindowTitle -or $_.Name -match 'OOBE|CloudExp|WWAHost' } | ForEach-Object { "$($_.Name)[$($_.MainWindowTitle)]" }`)?.replace(/\r?\n/g, " · ")}`);
+shot("desk");
+// Экран «Choose privacy settings» закрывает рабочий стол раннера ARM и забирает клавиши
+ps("Stop-Process -Force -ErrorAction SilentlyContinue -Name WWAHost, CloudExperienceHostBroker, UserOOBEBroker");
+await sleep(1500);
+shot("desk-after");
 
 const exe = join(process.env.LOCALAPPDATA, "FairSave QA", "fairsave.exe");
 execFileSync(join(live, readdirSync(live).find((n) => n.endsWith("-setup.exe") && n.includes("0.1.0"))), ["/S"]);
