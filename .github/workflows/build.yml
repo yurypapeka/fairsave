@@ -21,7 +21,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: macos, runner: macos-26, target: universal-apple-darwin }
+          # На Intel: ARM-машин macOS у GitHub бывает не хватает
+          - { name: macos, runner: macos-26-intel, target: universal-apple-darwin }
           - { name: windows-x64, runner: windows-2025, target: x86_64-pc-windows-msvc }
           - { name: windows-arm64, runner: windows-11-arm, target: aarch64-pc-windows-msvc }
     name: ${{ matrix.name }}
@@ -41,7 +42,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
       - if: runner.os == 'macOS'
-        run: rustup target add x86_64-apple-darwin
+        run: rustup target add aarch64-apple-darwin
       - run: pnpm tauri build --target "$TARGET"
       - if: runner.os == 'macOS'
         run: scripts/dmg.py "$BUNDLE/macos/FairSave.app" out/FairSave.dmg
