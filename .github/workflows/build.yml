@@ -27,7 +27,7 @@ jobs:
           - { name: windows-arm64, runner: windows-11-arm, target: aarch64-pc-windows-msvc }
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 45
+    timeout-minutes: 60
     permissions:
       contents: read
     defaults:

@@ -23,7 +23,7 @@ jobs:
         runner: [macos-26-intel, windows-2025, windows-11-arm]
     name: ${{ matrix.runner }}
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 45
+    timeout-minutes: 60
     permissions:
       contents: read
     defaults:
