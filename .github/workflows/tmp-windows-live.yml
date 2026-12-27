@@ -1,0 +1,42 @@
+# Временный: значок в панели задач Windows, со строкой в установщике и без. В main не попадёт.
+name: tmp-windows-live
+on:
+  push:
+    branches: [first-release]
+    paths: [.github/workflows/tmp-windows-live.yml]
+permissions: {}
+jobs:
+  live:
+    strategy:
+      fail-fast: false
+      matrix:
+        build: [{ name: old, run: "52116176366" }, { name: hook, run: "52119715979" }]
+        variant: [wait1, wait2, wait3]
+        n: [1, 2, 3]
+    name: ${{ matrix.build.name }} ${{ matrix.variant }} ${{ matrix.n }}
+    runs-on: windows-2025
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ matrix.build.run }}
+        run: gh run download "$RUN" -n live-windows-2025 -D live
+      - run: node scripts/tmp-live4.mjs "$VARIANT"
+        env:
+          VARIANT: ${{ matrix.variant }}
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: icon-${{ matrix.build.name }}-${{ matrix.variant }}-${{ matrix.n }}
+          path: shots/
+          if-no-files-found: warn
+          overwrite: true
