@@ -68,7 +68,27 @@ const links = [
   `$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\FairSave QA.lnk`,
   `$env:USERPROFILE\\Desktop\\FairSave QA.lnk`,
 ];
-if (variant === "passive") {
+if (variant.startsWith("human")) {
+  // Окно установщика, Enter раз в N секунд до запуска приложения — как человек, который жмёт «Далее»
+  const setup = readdirSync(live).find((f) => f.endsWith("-setup.exe") && f.includes("0.1.0"));
+  spawn(join(live, setup), [], { env, stdio: "ignore" }).on("exit", () => log("установщик вышел"));
+  const look = variant === "human-look";
+  console.log(
+    ps(`$w = New-Object -ComObject WScript.Shell; $t = Get-Date
+    for ($i = 0; $i -lt 30; $i++) {
+      Start-Sleep ${look ? 3 : Number(variant.slice(5))}
+      if (Get-Process fairsave -ErrorAction SilentlyContinue) { break }
+      ${look ? capture("page-$i") : ""}
+      $lnk = Test-Path "${links[0]}"
+      $w.SendKeys('~')
+      "$([math]::Round(((Get-Date) - $t).TotalSeconds, 1)) Enter, ярлык: $lnk, окно: $((Get-Process | Where-Object { $_.MainWindowTitle -match 'FairSave' }).MainWindowTitle)"
+    }
+    "$([math]::Round(((Get-Date) - $t).TotalSeconds, 1)) приложение запущено"`),
+  );
+  await sleep(5000);
+  shot("5s");
+  process.exit(0);
+} else if (variant === "passive") {
   // Как «Готово» с галочкой «Запустить»: приложение запускает сам установщик
   execFileSync(
     join(

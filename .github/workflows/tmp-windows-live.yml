@@ -11,8 +11,10 @@ jobs:
       fail-fast: false
       matrix:
         build: [{ name: old, run: "52116176366" }, { name: hook, run: "52119715979" }]
-        variant: [wait1, wait2, wait3]
-        n: [1, 2, 3]
+        variant: [human1, human2]
+        n: [1, 2, 3, 4]
+        include:
+          - { build: { name: hook, run: "52119715979" }, variant: human-look, n: 1 }
     name: ${{ matrix.build.name }} ${{ matrix.variant }} ${{ matrix.n }}
     runs-on: windows-2025
     timeout-minutes: 12
