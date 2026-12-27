@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [plain, big, notify, wait, control-first]
+        variant: [plain, wait2, wait5, wait10, relink, flush, passive]
     name: ${{ matrix.variant }}
     runs-on: windows-2025
     timeout-minutes: 12

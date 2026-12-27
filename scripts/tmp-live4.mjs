@@ -56,9 +56,22 @@ const install = () => {
 log(`проводник запущен: ${ps("(Get-Process explorer | Select-Object -First 1).StartTime")}, сейчас ${ps("Get-Date")}`);
 
 if (variant === "control-first") await control();
-install();
-if (variant === "wait") await sleep(30_000);
-start();
+const links = [`$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\FairSave QA.lnk`, `$env:USERPROFILE\\Desktop\\FairSave QA.lnk`];
+if (variant === "passive") {
+  // Как «Готово» с галочкой «Запустить»: приложение запускает сам установщик
+  execFileSync(join(live, readdirSync(live).find((f) => f.endsWith("-setup.exe") && f.includes("0.1.0"))), ["/P", "/R"], { env });
+  log("поставлено и запущено установщиком");
+} else {
+  install();
+}
+if (variant.startsWith("wait")) await sleep(1000 * (Number(variant.slice(4)) || 30));
+if (variant === "relink")
+  for (const l of links) ps(`$s = (New-Object -ComObject WScript.Shell).CreateShortcut("${l}"); $p = $s.TargetPath; Remove-Item "${l}"; $n = (New-Object -ComObject WScript.Shell).CreateShortcut("${l}"); $n.TargetPath = '${exe}'; $n.Save(); "$p"`);
+if (variant === "flush")
+  ps(`Add-Type -Namespace W -Name S -MemberDefinition '[DllImport("shell32.dll", CharSet = CharSet.Unicode)] public static extern void SHChangeNotify(int e, uint f, string a, IntPtr b);'
+    foreach ($l in "${links[0]}", "${links[1]}") { [W.S]::SHChangeNotify(2, 0x1005, $l, [IntPtr]::Zero); [W.S]::SHChangeNotify(0x2000, 0x1005, $l, [IntPtr]::Zero) }`);
+log("запуск");
+if (variant !== "passive") start();
 await sleep(5000);
 shot("5s");
 if (variant === "big") {
@@ -89,7 +102,4 @@ await stop();
 start();
 await sleep(5000);
 shot("second-start");
-if (variant !== "control-first") await control();
-await sleep(45_000);
-shot("minute");
 process.exit(0);

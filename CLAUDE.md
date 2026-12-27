@@ -569,7 +569,8 @@ scripts/       licenses.mjs (лицензии всего, что вошло в �
   «Перезагрузить» — рвала задание. Осталось меню у полей и у выделенного текста — стандартное меню macOS целиком
   («Вставить», «Правописание», «Речь», «Поделиться»…). «Inspect Element» в нём и ⌥⌘I — только в отладочной сборке: в
   релизной нет ни того, ни другого (проверено 25.12). На Windows клавиши браузера, F5 и Ctrl+R, выключает
-  `browserAcceleratorKeys: false`.
+  `browserAcceleratorKeys: false`, а меню текста там — от Edge, с «Import passwords», «Print» и «More tools»: остаётся
+  только правка (menu.rs, событие WebView2 ContextMenuRequested; имена пунктов у него английские при любом языке).
 - **Второй запуск на Windows показывает уже открытое окно** (решение владельца, 25.12; tauri-plugin-single-instance,
   только Windows): macOS делает это сама.
 - **Файл готов, а окно не впереди — значок в Dock подпрыгивает один раз** (решение владельца, 25.12;
@@ -1060,6 +1061,12 @@ HEVC на 40 Мбит/с — то же качество, что H.264 на 60; H
 - У npm-пакетов `@tauri-apps/plugin-*` вместо лицензии лежит `LICENSE.spdx` — описание пакета без её текста.
 - `codesign` со связкой, созданной в скрипте, спросил бы пароль в окне: после `security import` нужен
   `security set-key-partition-list`. Доверия к самоподписанному сертификату для подписи не нужно.
+- Открыть каталог как файл Windows даёт только с FILE_FLAG_BACKUP_SEMANTICS, а поменять ему дату — ещё и на запись: тест,
+  состаривший папку задания через `File::open`, на Windows падал с «Access is denied» (27.12).
+- Раннеров macOS на ARM у GitHub бывает не хватает: задача 15 минут ждёт машину и отменяется с «The job was not acquired by
+  Runner» (27.12, дважды). Код ни при чём, лечит «Re-run failed jobs».
+- Рабочий стол раннера `windows-11-arm` закрыт экраном «Choose privacy settings»: он на снимках вместо окна и забирает
+  нажатия, `SendKeys.SendWait` под ним висит вечно.
 - `BundleType` у Tauri — в `tauri::utils::config`; `tauri::utils::platform::BundleType` закрыт. Ветка обновления под Windows с
   ним не собиралась, и на Mac этого не видно (найдено 26.12 проверкой типов: §9).
 - `--download-sections` режет только картинку и звук: субтитры, главы и метки SponsorBlock
