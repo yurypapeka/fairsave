@@ -5,6 +5,7 @@ on:
   push:
     branches: [main]
   pull_request:
+    types: [opened] # временно: живая проверка на Windows идёт отдельно
   workflow_call:
 
 permissions: {}
