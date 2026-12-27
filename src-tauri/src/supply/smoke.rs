@@ -16,6 +16,7 @@ use crate::proc;
 
 /// Команда разработчика deno (Developer ID, macOS). Вкомпилирована, а не из манифеста:
 /// скомпрометированный релиз не пройдёт её даже с верной суммой.
+#[cfg(target_os = "macos")]
 const DENO_TEAM_ID: &str = "2H4KBF436B";
 
 /// Флаги, которыми yt-dlp запускает deno для задач n/sig (jsc/_builtin/deno.py). Канарейка —

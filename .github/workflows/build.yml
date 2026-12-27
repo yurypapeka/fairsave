@@ -10,6 +10,11 @@ on:
 
 permissions: {}
 
+# Новый коммит в pull request отменяет прогон прежнего
+concurrency:
+  group: build-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build:
     strategy:
