@@ -28,6 +28,60 @@ pub fn on_event(app: &AppHandle, event: &MenuEvent) {
     let _ = app.emit(MENU_EVENT, target);
 }
 
+/// Меню поля и выделенного текста на Windows — от Edge, с «Import passwords» и «More tools»: оставить в нём только правку.
+#[cfg(windows)]
+pub fn trim_text_menu(window: &tauri::WebviewWindow) -> tauri::Result<()> {
+    // Не вышло (старый WebView2) — меню остаётся как есть
+    window.with_webview(|webview| {
+        let _ = edge::keep_editing(&webview.controller());
+    })
+}
+
+#[cfg(windows)]
+mod edge {
+    use webview2_com::{
+        take_pwstr, ContextMenuRequestedEventHandler,
+        Microsoft::Web::WebView2::Win32::{
+            ICoreWebView2ContextMenuItemCollection, ICoreWebView2Controller, ICoreWebView2_11,
+        },
+    };
+    use windows_core::{Interface, Result, PWSTR};
+
+    /// Имена пунктов у WebView2 — английские при любом языке системы
+    const EDITING: [&str; 6] = ["undo", "redo", "cut", "copy", "paste", "selectAll"];
+
+    pub fn keep_editing(controller: &ICoreWebView2Controller) -> Result<()> {
+        let on_menu = ContextMenuRequestedEventHandler::create(Box::new(|_, args| match args {
+            // SAFETY: args живёт до конца обработчика
+            Some(args) => remove_the_rest(&unsafe { args.MenuItems()? }),
+            None => Ok(()),
+        }));
+        // SAFETY: controller отдал Tauri, вызов — на его потоке (with_webview)
+        unsafe {
+            let page: ICoreWebView2_11 = controller.CoreWebView2()?.cast()?;
+            page.add_ContextMenuRequested(&on_menu, &mut 0)
+        }
+    }
+
+    fn remove_the_rest(items: &ICoreWebView2ContextMenuItemCollection) -> Result<()> {
+        let mut count = 0;
+        // SAFETY: индексы — в пределах Count, строку имени освобождает take_pwstr
+        unsafe {
+            items.Count(&mut count)?;
+            for i in (0..count).rev() {
+                let mut name = PWSTR::null();
+                items.GetValueAtIndex(i)?.Name(&mut name)?;
+                let name = take_pwstr(name);
+                eprintln!("[tmp-menu] {name}");
+                if !EDITING.contains(&name.as_str()) {
+                    items.RemoveValueAtIndex(i)?;
+                }
+            }
+        }
+        Ok(())
+    }
+}
+
 #[cfg(target_os = "macos")]
 mod mac {
     use tauri::{

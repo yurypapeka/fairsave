@@ -228,6 +228,8 @@ fn setup(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
     quit::install(app.handle());
     if let Some(window) = app.get_webview_window("main") {
         winsize::restore(&window, &dirs.root);
+        #[cfg(windows)]
+        menu::trim_text_menu(&window)?;
     }
 
     let handle = app.handle().clone();
@@ -243,6 +245,20 @@ fn setup(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
         svc.periodic(|| upd.check(Check::Auto)).await;
     });
     Ok(())
+}
+
+/// Окно по tauri.conf.json, а до macOS 26 — со «светофорами» на 4 px выше: кнопки там 12 px, а не 14, и при том же
+/// trafficLightPosition встают ниже наших.
+fn context() -> tauri::Context {
+    #[allow(unused_mut)]
+    let mut context = tauri::generate_context!();
+    #[cfg(target_os = "macos")]
+    if !objc2::available!(macos = 26.0) {
+        for lights in context.config_mut().app.windows.iter_mut().filter_map(|w| w.traffic_light_position.as_mut()) {
+            lights.y -= 4.0;
+        }
+    }
+    context
 }
 
 pub fn run() {
@@ -293,7 +309,7 @@ pub fn run() {
             #[cfg(debug_assertions)]
             e2e::e2e_log
         ])
-        .build(tauri::generate_context!())
+        .build(context())
         .expect("ошибка при запуске приложения");
 
     // О завершении сеанса Windows Tauri говорит сразу Exit, без ExitRequested: запущенный тогда установщик система

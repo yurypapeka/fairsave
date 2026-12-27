@@ -3,7 +3,7 @@ name: tmp-windows-live
 on:
   push:
     branches: [first-release]
-    paths: [.github/workflows/tmp-windows-live.yml, scripts/tmp-live*.mjs]
+    paths: [.github/workflows/tmp-windows-live.yml]
 permissions: {}
 jobs:
   live:
@@ -32,7 +32,7 @@ jobs:
           id=$(gh run list --workflow tmp-windows-build.yml --branch first-release --status success --limit 1 --json databaseId --jq '.[0].databaseId')
           gh run download "$id" -n "$NAME" -D live
           ls live
-      - run: node scripts/tmp-live2.mjs
+      - run: node scripts/tmp-live3.mjs
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

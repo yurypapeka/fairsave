@@ -1,4 +1,4 @@
-# Временный: отладочные сборки для живой проверки на Windows. В main не попадёт.
+# Временный: отладочная сборка и живая проверка на Windows. В main не попадёт.
 name: tmp-windows-build
 on:
   push:
@@ -24,26 +24,23 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
-      - name: Two QA versions that update from a local server, and depctl
+      - name: A debug build
         run: |
-          mkdir out
-          pnpm tauri signer generate --ci -p test -w out/key >/dev/null
-          pub=$(cat out/key.pub)
-          for v in 0.1.0 0.2.0; do
-            pnpm tauri build --debug --bundles nsis --config "{\"version\":\"$v\",\"identifier\":\"app.fairsave.qa\",\"productName\":\"FairSave QA\",\"plugins\":{\"updater\":{\"pubkey\":\"$pub\",\"endpoints\":[\"http://127.0.0.1:8123/releases/latest/download/latest.json\"]}}}"
-            mv src-tauri/target/debug/bundle/nsis/*-setup.exe out/
-          done
-          for f in out/*0.2.0*-setup.exe; do
-            TAURI_SIGNING_PRIVATE_KEY=$(cat out/key) TAURI_SIGNING_PRIVATE_KEY_PASSWORD=test pnpm tauri signer sign --app-version 0.2.0 "$f"
-          done
-          (cd src-tauri && cargo build --locked --bin depctl)
-          cp src-tauri/target/debug/depctl.exe out/
-          rm out/key
-          ls -la out
+          mkdir live
+          pnpm tauri build --debug --bundles nsis --config '{"identifier":"app.fairsave.qa","productName":"FairSave QA"}'
+          mv src-tauri/target/debug/bundle/nsis/*-setup.exe live/
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: live-${{ matrix.runner }}
-          path: out/
+          path: live/
           if-no-files-found: error
           overwrite: true
           retention-days: 7
+      - run: node scripts/tmp-live3.mjs
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: shots-${{ matrix.runner }}
+          path: shots/
+          if-no-files-found: warn
+          overwrite: true

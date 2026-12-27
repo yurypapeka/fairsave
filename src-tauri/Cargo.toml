@@ -83,9 +83,12 @@ objc2 = "0.6"
 objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSAlert", "NSApplication", "NSButton", "NSControl", "NSResponder", "NSView"] }
 objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSURL", "NSString", "NSValue", "NSError", "NSProcessInfo"] }
 
-# Второй запуск показывает уже открытое окно — на macOS так делает сама система; версия Windows (system.rs)
+# Второй запуск показывает уже открытое окно — на macOS так делает сама система; меню поля (menu.rs) — тех же
+# версий, что у Tauri; версия Windows (system.rs)
 [target.'cfg(windows)'.dependencies]
 tauri-plugin-single-instance = "~2.5"
+webview2-com = "0.39"
+windows-core = "0.62"
 windows-version = "0.1"
 
 # panic = "abort" не ставить: паника задачи tokio должна стать отказом в окне, а не концом приложения
