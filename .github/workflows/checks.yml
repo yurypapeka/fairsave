@@ -1,0 +1,43 @@
+# Проверки на macOS и Windows: на каждый push в main и pull request и перед каждым выпуском.
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions: {}
+
+# Новый коммит в pull request отменяет прогон прежнего
+concurrency:
+  group: checks-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        # macOS — на Intel: ARM-машин у GitHub бывает не хватает, и задача, прождав 15 минут, отменяется
+        runner: [macos-26-intel, windows-2025, windows-11-arm]
+    name: ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+        if: ${{ !cancelled() }}
+        working-directory: src-tauri
+      - run: cargo test --locked
+        if: ${{ !cancelled() }}
+        working-directory: src-tauri

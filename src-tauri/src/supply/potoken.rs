@@ -332,9 +332,7 @@ fn strip_install_scripts(server: &Path) -> Result<(), InstallError> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::supply::net::UpdateFailure;
-    use crate::supply::store::Store;
-    use crate::testutil::{scratch, zip_of, Server};
+    use crate::testutil::scratch;
 
     #[test]
     fn прибитое_не_ниже_исправления_rce_и_с_суммами() {
@@ -378,7 +376,9 @@ mod tests {
     mod with_deno {
         use super::*;
         use crate::proc::Background;
-        use crate::testutil::{script, TempDir};
+        use crate::supply::net::UpdateFailure;
+        use crate::supply::store::Store;
+        use crate::testutil::{script, zip_of, Server, TempDir};
         use std::time::Instant;
 
         fn tar_gz(files: &[(&str, &str)]) -> (Vec<u8>, String) {

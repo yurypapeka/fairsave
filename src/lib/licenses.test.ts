@@ -1,8 +1,10 @@
 // Лист «О программе и лицензии»: фразы, разбор текстов лицензий, строки по библиотекам.
 import { describe, expect, it } from "vitest";
+import { cargoTargets, collect } from "../../scripts/licenses.mjs";
 import type { LicenseInfo } from "./contract";
 import {
   BTBN_LIBRARIES_URL,
+  bundledGroups,
   groupLicenses,
   isWebUrl,
   lgplShort,
@@ -210,5 +212,57 @@ describe("группы лицензий по библиотекам", () => {
     expect(groups[0].docs.map((d) => d.note)).toEqual([null, "about.note.bundled"]);
     expect(makeI18n("en").t("about.note.bundled")).toBe("Licenses of the bundled components");
     expect(makeI18n("ru").t("about.note.bundled")).toBe("Лицензии компонентов сборки");
+  });
+});
+
+describe("лицензии внутри приложения", () => {
+  const all = collect([
+    ...cargoTargets("universal-apple-darwin"),
+    ...cargoTargets("x86_64-pc-windows-msvc"),
+    ...cargoTargets("aarch64-pc-windows-msvc"),
+  ]);
+  const { app, libraries } = bundledGroups(all, "0.1.0");
+
+  it("само приложение — GPLv3 со ссылкой на исходники", () => {
+    expect(app).toMatchObject({
+      name: "FairSave",
+      version: "0.1.0",
+      license: "GPL-3.0-or-later",
+      source_url: "https://github.com/yurypapeka/fairsave",
+    });
+    expect(reflowLicense(app.docs[0].text)[0].lines[0].text).toBe("GNU GENERAL PUBLIC LICENSE");
+  });
+
+  it("у каждой библиотеки — текст лицензии и ссылка", () => {
+    const names = libraries.map((l) => l.name);
+    // Rust под macOS и под Windows, npm и то, чего нет ни в одном списке зависимостей
+    for (const name of ["tauri", "objc2", "webview2-com-sys", "@mantine/core", "react", "Rust standard library"]) {
+      expect(names).toContain(name);
+    }
+    for (const l of libraries) {
+      expect(l.docs.length, l.name).toBeGreaterThan(0);
+      for (const d of l.docs) expect(d.text.length, l.name).toBeGreaterThan(400);
+      expect(isWebUrl(l.source_url), l.name).toBe(true);
+    }
+    // WebView2Loader от Microsoft лежит внутри пакета с лицензией MIT
+    const loader = libraries.find((l) => l.name === "webview2-com-sys")!;
+    expect(loader.docs.some((d) => d.text.includes("Microsoft Corporation"))).toBe(true);
+  });
+
+  it("лицензия каждой библиотеки совместима с GPLv3", () => {
+    const compatible = new Set(
+      "MIT Apache-2.0 BSD-2-Clause BSD-3-Clause ISC Zlib MPL-2.0 Unicode-3.0 0BSD CC0-1.0 MIT-0 Unlicense BSL-1.0 bzip2-1.0.6".split(
+        " ",
+      ),
+    );
+    const allowed = (license: string) =>
+      license.split(" AND ").every((part) =>
+        part
+          .replace(/[()]/g, "")
+          .split(" OR ")
+          .some((id) => compatible.has(id.trim())),
+      );
+    expect(allowed("GPL-2.0-only AND MIT")).toBe(false);
+    expect(libraries.filter((l) => !allowed(l.license)).map((l) => `${l.name}: ${l.license}`)).toEqual([]);
   });
 });

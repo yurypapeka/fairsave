@@ -42,6 +42,8 @@ export interface Backend {
   siteIcon(domain: string): Promise<string | null>;
   /** Версия FairSave; null — не узнали */
   appVersion(): Promise<string | null>;
+  /** «macOS 27.2.0 aarch64» */
+  systemVersion(): Promise<string>;
   probe(url: string, probeId: string, sponsorblock: boolean, onEvent: (e: ProbeEvent) => void): Promise<ProbeResponse>;
   download(req: DownloadRequest, onEvent: (e: DownloadEvent) => void): Promise<DownloadResponse>;
   pickFolder(defaultPath: string | null): Promise<string | null>;
@@ -82,6 +84,7 @@ export function createTauriBackend(): Backend {
     licenses: () => invoke<LicenseInfo[]>("licenses"),
     siteIcon: (domain) => invoke<string | null>("site_icon", { domain }),
     appVersion: () => getVersion().catch(() => null),
+    systemVersion: () => invoke<string>("system_version"),
     probe(url, probeId, sponsorblock, onEvent) {
       const onEventChannel = new IpcChannel<ProbeEvent>();
       onEventChannel.onmessage = onEvent;

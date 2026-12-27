@@ -129,8 +129,8 @@
   transform: rotate(90deg);
 }
 
-/* Кнопка копирования — отдельной строкой под текстом: длинный traceback иначе прячет под
-   ней последнюю строку. Отступа сверху нет — хватает 2 px промежутка .failure */
+/* Кнопки — отдельной строкой под текстом: длинный traceback иначе прячет под ними последнюю
+   строку. Отступа сверху нет — хватает 2 px промежутка .failure */
 .detailBox {
   display: flex;
   flex-direction: column;
@@ -156,14 +156,21 @@
   overflow-wrap: anywhere;
 }
 
+/* Под текстом: «Сообщить о проблеме» слева, копирование справа */
+.detailActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px 6px 12px;
+  font-size: var(--fs-fz-small);
+}
+
 .detailCopy {
-  align-self: flex-end;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 26px;
   height: 26px;
-  margin: 0 6px 6px;
   border-radius: 6px;
   background: var(--fs-bg);
   border: 1px solid var(--fs-border);

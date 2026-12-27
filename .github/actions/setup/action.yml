@@ -1,0 +1,16 @@
+name: setup
+description: Node, pnpm, Rust and the locked packages
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: 24
+        package-manager-cache: false
+    - shell: bash
+      run: |
+        npm install --global --no-fund --no-audit pnpm@12.3.4
+        pnpm install --frozen-lockfile
+        rustup toolchain install 1.98.0 --profile minimal --component clippy,rustfmt --no-self-update
+        rustup default 1.98.0
+        cargo fetch --locked --manifest-path src-tauri/Cargo.toml

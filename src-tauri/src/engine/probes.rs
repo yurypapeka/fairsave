@@ -142,7 +142,11 @@ mod tests {
         }
         std::fs::write(jobs.join("t1.path"), b"").unwrap();
         for name in ["old", "t1.path"] {
-            std::fs::File::open(jobs.join(name)).unwrap().set_modified(old).unwrap();
+            let mut open = std::fs::File::options();
+            // FILE_FLAG_BACKUP_SEMANTICS: без него Windows папку не откроет, а без записи — не сменит время
+            #[cfg(windows)]
+            std::os::windows::fs::OpenOptionsExt::custom_flags(open.write(true), 0x0200_0000);
+            open.read(true).open(jobs.join(name)).unwrap().set_modified(old).unwrap();
         }
         sweep_stale_jobs(&cache);
         assert!(!jobs.join("old").exists() && !jobs.join("t1.path").exists());

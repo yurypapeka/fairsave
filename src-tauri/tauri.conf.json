@@ -35,14 +35,26 @@
   },
   "plugins": {
     "updater": {
-      "endpoints": [],
-      "pubkey": "",
+      "endpoints": ["https://github.com/yurypapeka/fairsave/releases/latest/download/latest.json"],
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDA3NjU2NDlBRUYyMzNGQTcKUldTblB5UHZtbVJsQjNib0VDN1REL0VkQnkxaUF0Sk9PK252K1FKR25Lc2ZTZFJmZWpKVEtkYlYK",
       "requireSignedVersion": true
     }
   },
   "bundle": {
     "active": true,
-    "targets": ["app", "dmg", "nsis"],
+    "targets": ["app", "nsis"],
+    "category": "Video",
+    "publisher": "Yury Papeka",
+    "copyright": "Copyright © 2026 Yury Papeka",
+    "homepage": "https://github.com/yurypapeka/fairsave",
+    "windows": {
+      "nsis": {
+        "languages": ["English", "Russian"],
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico",
+        "installerHooks": "windows/hooks.nsh"
+      }
+    },
     "macOS": {
       "minimumSystemVersion": "12.3",
       "signingIdentity": "-",

@@ -1,0 +1,90 @@
+# Сборка под macOS и Windows, без ключей, и её проба: поставить, как поставит человек, и запустить.
+# Собранное лежит на странице прогона.
+name: build
+
+on:
+  workflow_dispatch:
+  workflow_call:
+  pull_request:
+    paths: [.github/**, scripts/**, src-tauri/tauri*.json, src-tauri/windows/**]
+
+permissions: {}
+
+# Новый коммит в pull request отменяет прогон прежнего
+concurrency:
+  group: build-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # На Intel: ARM-машин macOS у GitHub бывает не хватает
+          - { name: macos, runner: macos-26-intel, target: universal-apple-darwin }
+          - { name: windows-x64, runner: windows-2025, target: x86_64-pc-windows-msvc }
+          - { name: windows-arm64, runner: windows-11-arm, target: aarch64-pc-windows-msvc }
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    env:
+      TARGET: ${{ matrix.target }}
+      BUNDLE: src-tauri/target/${{ matrix.target }}/release/bundle
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - if: runner.os == 'macOS'
+        run: rustup target add aarch64-apple-darwin
+      - run: pnpm tauri build --target "$TARGET"
+      - if: runner.os == 'macOS'
+        run: scripts/dmg.py "$BUNDLE/macos/FairSave.app" out/FairSave.dmg
+      - if: runner.os == 'Windows'
+        run: mkdir out && cp "$BUNDLE"/nsis/*-setup.exe out/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.name }}
+          path: out/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 30
+
+  try:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # На ARM-Mac образ пробует владелец — до того, как одобрить выпуск
+          - { build: macos, runner: macos-15-intel }
+          - { build: windows-x64, runner: windows-2025 }
+          - { build: windows-arm64, runner: windows-11-arm }
+    name: try on ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ matrix.build }}
+          path: app/
+      - run: node scripts/smoke.mjs app screens
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screens-${{ matrix.runner }}
+          path: screens/
+          if-no-files-found: warn
+          overwrite: true
+          retention-days: 30

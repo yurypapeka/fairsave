@@ -2,13 +2,15 @@
 // исходники из манифеста и тексты лицензий (их отдаёт бэкенд) — то, что требует ffmpeg.org/legal.html.
 import { Collapse, UnstyledButton } from "@mantine/core";
 import { IconArrowUpRight, IconChevronRight } from "@tabler/icons-react";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import type { BundledLicenses } from "../../scripts/licenses.mjs";
 import { api } from "../lib/api";
 import type { EngineStatus, LicenseInfo } from "../lib/contract";
 import { component, isInstalled, toolLabel } from "../lib/engine";
 import {
   type LicenseGroup,
   type LicenseSpan,
+  bundledGroups,
   groupLicenses,
   isWebUrl,
   lgplShort,
@@ -19,6 +21,7 @@ import {
   shortUrl,
 } from "../lib/licenses";
 import { assertNever } from "../lib/exhaustive";
+import { useTruncated } from "../lib/truncated";
 import { useI18n } from "../i18n";
 import classes from "./AboutPage.module.css";
 
@@ -67,6 +70,45 @@ function LicenseText({ text }: { text: string }) {
   );
 }
 
+/** Раскрывающаяся строка. Содержимое закрытой не рисуется: библиотек сотни, у каждой — свой текст. */
+function Row({
+  name,
+  version,
+  side,
+  open,
+  onToggle,
+  children,
+}: {
+  name: string;
+  version?: string | null;
+  side: string;
+  open: boolean;
+  onToggle: () => void;
+  children: ReactNode;
+}) {
+  const sideRef = useRef<HTMLSpanElement>(null);
+  const cut = useTruncated(sideRef, side);
+  return (
+    <div className={classes.license}>
+      <button type="button" className={classes.licenseHead} aria-expanded={open} onClick={onToggle}>
+        <IconChevronRight size={13} stroke={2} className={classes.licenseChevron} data-open={open || undefined} />
+        <span className={classes.licenseTitle}>
+          <span className={classes.licenseName}>
+            {name}
+            {version ? <span className={classes.licenseVersion}> {version}</span> : null}
+          </span>
+        </span>
+        <span className={classes.licenseId} ref={sideRef} title={cut ? side : undefined}>
+          {side}
+        </span>
+      </button>
+      <Collapse expanded={open} transitionDuration={150} keepMounted={false}>
+        <div className={classes.licenseBody}>{children}</div>
+      </Collapse>
+    </div>
+  );
+}
+
 /**
  * Строка библиотеки: имя, версия, лицензия. Раскрытая — её документы: у нескольких —
  * с подзаголовками, у одного — просто текст. target — документ, к которому прокрутить при открытии.
@@ -79,7 +121,7 @@ function LicenseRow({
 }: {
   group: LicenseGroup;
   open: boolean;
-  target: string | null;
+  target?: string | null;
   onToggle: () => void;
 }) {
   const { t } = useI18n();
@@ -92,29 +134,35 @@ function LicenseRow({
     return () => clearTimeout(id);
   }, [open, target, group.docs]);
   return (
-    <div className={classes.license}>
-      <button type="button" className={classes.licenseHead} aria-expanded={open} onClick={onToggle}>
-        <IconChevronRight size={13} stroke={2} className={classes.licenseChevron} data-open={open || undefined} />
-        <span className={classes.licenseTitle}>
-          <span className={classes.licenseName}>
-            {group.name}
-            {group.version ? <span className={classes.licenseVersion}> {group.version}</span> : null}
-          </span>
-        </span>
-        <span className={classes.licenseId}>{group.license}</span>
-      </button>
-      <Collapse expanded={open} transitionDuration={150}>
-        <div className={classes.licenseBody}>
-          {group.docs.map((doc) => (
-            <div key={doc.key} className={classes.licenseDoc} ref={doc.key === target ? targetRef : undefined}>
-              {many && <h4 className={classes.licenseDocTitle}>{t(doc.note ?? "about.note.license")}</h4>}
-              <LicenseText text={doc.text} />
-            </div>
-          ))}
-          {isWebUrl(group.source_url) && <SourceLink url={group.source_url} label={t("about.source")} />}
+    <Row name={group.name} version={group.version} side={group.license} open={open} onToggle={onToggle}>
+      {isWebUrl(group.source_url) && <SourceLink url={group.source_url} label={t("about.source")} />}
+      {group.docs.map((doc) => (
+        <div key={doc.key} className={classes.licenseDoc} ref={doc.key === target ? targetRef : undefined}>
+          {many && <h4 className={classes.licenseDocTitle}>{t(doc.note ?? "about.note.license")}</h4>}
+          <LicenseText text={doc.text} />
         </div>
-      </Collapse>
-    </div>
+      ))}
+    </Row>
+  );
+}
+
+/** Библиотеки внутри самого приложения: одна строка, в ней — их список. */
+function LibrariesRow({ list, open, onToggle }: { list: LicenseGroup[]; open: boolean; onToggle: () => void }) {
+  const { t } = useI18n();
+  const [shown, setShown] = useState<LicenseGroup | null>(null);
+  return (
+    <Row name={t("about.libraries")} side={String(list.length)} open={open} onToggle={onToggle}>
+      <div className={classes.licenses}>
+        {list.map((g) => (
+          <LicenseRow
+            key={`${g.name} ${g.version}`}
+            group={g}
+            open={shown === g}
+            onToggle={() => setShown((cur) => (cur === g ? null : g))}
+          />
+        ))}
+      </div>
+    </Row>
   );
 }
 
@@ -137,9 +185,13 @@ function OtherLibrariesRow({ url }: { url: string }) {
   );
 }
 
+/** Ключ строки со списком библиотек: такого имени у компонента не бывает */
+const LIBRARIES = "";
+
 export function AboutPage({ engine, initialLicense }: { engine: EngineStatus | null; initialLicense: string | null }) {
   const { t } = useI18n();
   const [licenses, setLicenses] = useState<LicenseInfo[] | null>(null);
+  const [bundled, setBundled] = useState<BundledLicenses | null>(null);
   const [failed, setFailed] = useState(false);
   const [version, setVersion] = useState<string | null>(null);
   const [open, setOpen] = useState<string | null>(initialLicense ? licenseLabel(initialLicense).name : null);
@@ -150,6 +202,7 @@ export function AboutPage({ engine, initialLicense }: { engine: EngineStatus | n
       .licenses()
       .then((list) => alive && setLicenses(list))
       .catch(() => alive && setFailed(true));
+    void import("virtual:licenses").then((m) => alive && setBundled(m.default));
     api()
       .appVersion()
       .then((v) => alive && setVersion(v))
@@ -162,10 +215,15 @@ export function AboutPage({ engine, initialLicense }: { engine: EngineStatus | n
   const ff = component(engine, "ffmpeg");
   const own = isInstalled(ff) ? ff : null;
   const lgpl = lgplShort(own?.license ?? null);
+  const inside = useMemo(() => bundled && bundledGroups(bundled, version), [bundled, version]);
   const groups = licenses ? groupLicenses(licenses) : null;
   const others = groups ? otherLibrariesUrl(groups, own) : null;
   const openKey = (key: string | null) => (key ? licenseLabel(key).name : null);
   const [target] = useState<string | null>(initialLicense);
+  const row = (name: string) => ({
+    open: open === name,
+    onToggle: () => setOpen((cur) => (cur === name ? null : name)),
+  });
 
   return (
     <div className={classes.about}>
@@ -181,26 +239,21 @@ export function AboutPage({ engine, initialLicense }: { engine: EngineStatus | n
       )}
       <section className={classes.section}>
         <h3 className={classes.heading}>{t("about.licenses")}</h3>
+        <div className={classes.licenses}>
+          {inside && <LicenseRow group={inside.app} {...row(inside.app.name)} />}
+          {inside && <LibrariesRow list={inside.libraries} {...row(LIBRARIES)} />}
+          {groups?.map((g) => (
+            <Fragment key={g.name}>
+              <LicenseRow group={g} target={openKey(target) === g.name ? target : null} {...row(g.name)} />
+              {g.name === "FFmpeg" && others && <OtherLibrariesRow url={others} />}
+            </Fragment>
+          ))}
+        </div>
         {licenses === null && !failed && <p className={classes.hint}>{t("about.loading")}</p>}
         {failed && (
           <p className={classes.hint} data-warning>
             {t("about.failed")}
           </p>
-        )}
-        {groups && (
-          <div className={classes.licenses}>
-            {groups.map((g) => (
-              <Fragment key={g.name}>
-                <LicenseRow
-                  group={g}
-                  open={open === g.name}
-                  target={openKey(target) === g.name ? target : null}
-                  onToggle={() => setOpen((cur) => (cur === g.name ? null : g.name))}
-                />
-                {g.name === "FFmpeg" && others && <OtherLibrariesRow url={others} />}
-              </Fragment>
-            ))}
-          </div>
         )}
       </section>
     </div>

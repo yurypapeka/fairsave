@@ -1,0 +1,4 @@
+# И на Windows — LF: prettier и тесты сверяют файлы побайтно
+* text=auto eol=lf
+# Настоящий вывод программ, местами с CRLF
+src-tauri/tests/fixtures/** -text

@@ -2,8 +2,9 @@
 name = "fairsave"
 version = "0.1.0"
 description = "Media downloader"
-authors = ["FairSave"]
+authors = ["Yury Papeka"]
 license = "GPL-3.0-or-later"
+repository = "https://github.com/yurypapeka/fairsave"
 edition = "2021"
 # Бинарников два: без default-run `tauri dev` не знает, какой запускать
 default-run = "fairsave"
@@ -82,9 +83,13 @@ objc2 = "0.6"
 objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSAlert", "NSApplication", "NSButton", "NSControl", "NSResponder", "NSView"] }
 objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSURL", "NSString", "NSValue", "NSError", "NSProcessInfo"] }
 
-# Второй запуск показывает уже открытое окно; на macOS так делает сама система
+# Второй запуск показывает уже открытое окно — на macOS так делает сама система; меню поля (menu.rs) — тех же
+# версий, что у Tauri; версия Windows (system.rs)
 [target.'cfg(windows)'.dependencies]
 tauri-plugin-single-instance = "~2.5"
+webview2-com = "0.39"
+windows-core = "0.62"
+windows-version = "0.1"
 
 # panic = "abort" не ставить: паника задачи tokio должна стать отказом в окне, а не концом приложения
 [profile.release]

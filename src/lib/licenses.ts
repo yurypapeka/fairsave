@@ -1,5 +1,6 @@
 // «О программе и лицензии»: фраза FFmpeg про LGPL, группы лицензий, разметка их текстов;
 // чистые функции.
+import type { BundledLicenses } from "../../scripts/licenses.mjs";
 import type { ComponentStatus, LicenseInfo } from "./contract";
 import { isInstalled } from "./engine";
 import type { MessageKey } from "../i18n";
@@ -81,6 +82,29 @@ export function groupLicenses(list: LicenseInfo[]): LicenseGroup[] {
     }
   }
   return out;
+}
+
+/** Лицензии самого приложения и библиотек внутри него: им хватает текста и ссылки. */
+export function bundledGroups({ app, libraries, texts }: BundledLicenses, version: string | null) {
+  const group = (name: string, version: string | null, license: string, url: string, docs: string[]): LicenseGroup => ({
+    name,
+    version,
+    license,
+    source_url: url,
+    docs: docs.map((text, i) => ({ key: `${name} ${i}`, note: null, text })),
+  });
+  return {
+    app: group("FairSave", version, app.license, app.url, [app.text]),
+    libraries: libraries.map((l) =>
+      group(
+        l.name,
+        l.version,
+        l.license,
+        l.url,
+        l.texts.map((i) => texts[i]),
+      ),
+    ),
+  };
 }
 
 /**

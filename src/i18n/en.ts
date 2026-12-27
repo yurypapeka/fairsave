@@ -209,6 +209,7 @@ export const en = {
   "details.show": "Error log",
   "details.copy": "Copy",
   "details.copied": "Copied",
+  "report.problem": "Report a problem",
 
   // настройки
   "settings.title": "Settings",
@@ -251,6 +252,7 @@ export const en = {
   "about.app": "FairSave {version}",
   "about.source": "Source code",
   "about.licenses": "Licenses",
+  "about.libraries": "Libraries in this app",
   "about.loading": "Reading the license texts…",
   "about.failed": "Couldn't read the license texts",
   // Вид документа под именем библиотеки (имена строк — от бэкенда, по-английски)

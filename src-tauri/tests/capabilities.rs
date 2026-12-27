@@ -20,11 +20,13 @@ fn у_окна_только_те_права_которыми_оно_пользу
         "dialog:allow-open",
         {
             "identifier": "opener:allow-open-url",
-            // Исходники и лицензии компонентов, страница выпуска, «Угостить кофе»
+            // Исходники и лицензии компонентов и библиотек, страница выпуска, «Угостить кофе»
             "allow": [
                 {"url": "https://github.com/*"},
                 {"url": "https://ffmpeg.org/*"},
-                {"url": "https://buymeacoffee.com/*"}
+                {"url": "https://buymeacoffee.com/*"},
+                {"url": "https://crates.io/*"},
+                {"url": "https://www.npmjs.com/*"}
             ]
         }
     ]);
