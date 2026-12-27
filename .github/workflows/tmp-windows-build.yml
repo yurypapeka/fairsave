@@ -1,0 +1,49 @@
+# Временный: отладочные сборки для живой проверки на Windows. В main не попадёт.
+name: tmp-windows-build
+on:
+  push:
+    branches: [first-release]
+    paths: [.github/workflows/tmp-windows-build.yml, src-tauri/**, src/**]
+permissions: {}
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [windows-2025, windows-11-arm]
+    name: ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Two QA versions that update from a local server, and depctl
+        run: |
+          mkdir out
+          pnpm tauri signer generate --ci -p test -w out/key >/dev/null
+          pub=$(cat out/key.pub)
+          for v in 0.1.0 0.2.0; do
+            pnpm tauri build --debug --bundles nsis --config "{\"version\":\"$v\",\"identifier\":\"app.fairsave.qa\",\"productName\":\"FairSave QA\",\"plugins\":{\"updater\":{\"pubkey\":\"$pub\",\"endpoints\":[\"http://127.0.0.1:8123/releases/latest/download/latest.json\"]}}}"
+            mv src-tauri/target/debug/bundle/nsis/*-setup.exe out/
+          done
+          for f in out/*0.2.0*-setup.exe; do
+            TAURI_SIGNING_PRIVATE_KEY=$(cat out/key) TAURI_SIGNING_PRIVATE_KEY_PASSWORD=test pnpm tauri signer sign --app-version 0.2.0 "$f"
+          done
+          (cd src-tauri && cargo build --locked --bin depctl)
+          cp src-tauri/target/debug/depctl.exe out/
+          rm out/key
+          ls -la out
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: live-${{ matrix.runner }}
+          path: out/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
