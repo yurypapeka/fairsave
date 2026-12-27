@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [windows-2025, windows-11-arm]
+        runner: [windows-2025]
     name: ${{ matrix.runner }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
@@ -36,23 +36,17 @@ jobs:
           if-no-files-found: error
           overwrite: true
           retention-days: 7
-      - timeout-minutes: 9
-        run: node scripts/tmp-live3.mjs
-      - if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: shots-${{ matrix.runner }}
-          path: shots/
-          if-no-files-found: warn
-          overwrite: true
   icon:
     needs: build
     if: ${{ !cancelled() }}
     strategy:
       fail-fast: false
       matrix:
-        n: [1, 2, 3]
-    name: icon ${{ matrix.n }}
+        variant: [human0.3, human1]
+        n: [1, 2, 3, 4, 5]
+        include:
+          - { variant: human-look, n: 1 }
+    name: ${{ matrix.variant }} ${{ matrix.n }}
     runs-on: windows-2025
     timeout-minutes: 12
     permissions:
@@ -68,9 +62,9 @@ jobs:
         with:
           name: live-windows-2025
           path: live
-      - run: node scripts/tmp-live4.mjs passive
+      - run: node scripts/tmp-live4.mjs ${{ matrix.variant }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: icon-${{ matrix.n }}
+          name: icon-${{ matrix.variant }}-${{ matrix.n }}
           path: shots/
           overwrite: true

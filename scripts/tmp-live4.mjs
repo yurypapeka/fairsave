@@ -21,7 +21,7 @@ const capture = (name) => `Add-Type -AssemblyName System.Windows.Forms, System.D
     $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
     $i = New-Object System.Drawing.Bitmap $b.Width, $b.Height
     [System.Drawing.Graphics]::FromImage($i).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
-    $i.Save('${join(shots, `${name}.png`)}')
+    $i.Save("${join(shots, `${name}.png`)}")
 `;
 let n = 0;
 const shot = (name) => {
@@ -75,10 +75,10 @@ if (variant.startsWith("human")) {
   const look = variant === "human-look";
   console.log(
     ps(`$w = New-Object -ComObject WScript.Shell; $t = Get-Date
-    for ($i = 0; $i -lt 30; $i++) {
-      Start-Sleep ${look ? 3 : Number(variant.slice(5))}
+    for ($k = 0; $k -lt 90; $k++) {
+      Start-Sleep -Milliseconds ${look ? 3000 : 1000 * Number(variant.slice(5))}
       if (Get-Process fairsave -ErrorAction SilentlyContinue) { break }
-      ${look ? capture("page-$i") : ""}
+      ${look ? capture("page-$k") : ""}
       $lnk = Test-Path "${links[0]}"
       $w.SendKeys('~')
       "$([math]::Round(((Get-Date) - $t).TotalSeconds, 1)) Enter, ярлык: $lnk, окно: $((Get-Process | Where-Object { $_.MainWindowTitle -match 'FairSave' }).MainWindowTitle)"

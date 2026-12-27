@@ -22,21 +22,25 @@ async function until(done, limit) {
   return Date.now() - began;
 }
 
-/** Снимок — чтобы посмотреть глазами; не вышел — не беда. */
+/** Снимки и рабочий стол под них — чтобы посмотреть глазами: не вышло — не беда. */
+function attempt(command, args) {
+  try {
+    execFileSync(command, args, { timeout: 60_000 });
+  } catch (e) {
+    console.log(`not done: ${e.message}`);
+  }
+}
+const powershell = (script) => attempt("powershell", ["-NoProfile", "-Command", script]);
+
 function screenshot(name) {
   mkdirSync(pictures, { recursive: true });
   const file = join(pictures, `${name}.png`);
-  const script = `Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+  if (!windows) return attempt("screencapture", ["-x", file]);
+  powershell(`Add-Type -AssemblyName System.Windows.Forms, System.Drawing
     $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
     $i = New-Object System.Drawing.Bitmap $b.Width, $b.Height
     [System.Drawing.Graphics]::FromImage($i).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
-    $i.Save('${file}')`;
-  try {
-    if (windows) execFileSync("powershell", ["-NoProfile", "-Command", script]);
-    else execFileSync("screencapture", ["-x", file]);
-  } catch (e) {
-    console.log(`no screenshot: ${e.message}`);
-  }
+    $i.Save('${file}')`);
 }
 
 async function start() {
@@ -45,6 +49,10 @@ async function start() {
     readdirSync(from).find((n) => n.endsWith(windows ? "-setup.exe" : ".dmg")),
   );
   if (windows) {
+    // Рабочий стол раннера с Windows 11 закрыт экраном «Choose privacy settings», а под ним — открытый «Пуск»
+    powershell(`Stop-Process -Force -ErrorAction SilentlyContinue -Name WWAHost, CloudExperienceHostBroker, UserOOBEBroker
+      Start-Sleep 3
+      (New-Object -ComObject WScript.Shell).SendKeys('{ESC}')`);
     execFileSync(file, ["/S"]);
     spawn(join(local, "FairSave/fairsave.exe"), { detached: true, stdio: "ignore" }).unref();
     return;

@@ -6,8 +6,7 @@ on:
   workflow_dispatch:
   workflow_call:
   pull_request:
-    types: [opened] # временно: живая проверка на Windows идёт отдельно
-    paths: [.github/**, scripts/**, src-tauri/tauri*.json]
+    paths: [.github/**, scripts/**, src-tauri/tauri*.json, src-tauri/windows/**]
 
 permissions: {}
 
