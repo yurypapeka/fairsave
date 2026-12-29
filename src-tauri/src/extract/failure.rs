@@ -145,9 +145,10 @@ impl Failure {
 
             Failure::AgeRestricted | Failure::LoginRequired => Recovery::ProvideCookies,
 
-            // Капча и бот-проверка: yt-dlp прямо относит их к неустранимым
-            // на стороне клиента. Помогает только другой адрес или пауза.
-            Failure::Captcha | Failure::BotCheck => Recovery::RetryAfter { seconds: 1800 },
+            // yt-dlp относит капчу к неустранимым на стороне клиента: помогает другой адрес или пауза.
+            Failure::Captcha => Recovery::RetryAfter { seconds: 1800 },
+            // А «вы бот» бывает и разовым: та же ссылка читается через несколько секунд.
+            Failure::BotCheck => Recovery::RetryNow,
             Failure::RateLimited => Recovery::RetryAfter { seconds: 600 },
 
             Failure::SabrOnly | Failure::PoTokenRequired => Recovery::EnablePoToken,

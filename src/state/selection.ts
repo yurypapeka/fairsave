@@ -113,6 +113,30 @@ function aacFor(ladder: Ladder, current: AudioRow | null, avoid: Avoid): AudioRo
   return ok.find((a) => a.language === lang) ?? ok.find((a) => a.original) ?? null;
 }
 
+/** «und» (ISO 639 — язык не определён): дорожки без языка рядом с названными — своей группой */
+export const UNDETERMINED = "und";
+const languageOf = (row: AudioRow) => row.language ?? UNDETERMINED;
+
+/**
+ * Дорожки, возможные с выбранным видео. С конвертацией — только AAC: другой звук в файл не попал
+ * бы, его перекодировал бы convert.rs. У языка без AAC остаются все.
+ */
+export function audioFor(ladder: Ladder, sel: Selection): AudioRow[] {
+  if (!sel.videoOn || !findVariant(ladder, sel.video)?.variant.source) return ladder.audio;
+  const withAac = new Set(ladder.audio.filter((a) => a.codec === "aac").map(languageOf));
+  return ladder.audio.filter((a) => a.codec === "aac" || !withAac.has(languageOf(a)));
+}
+
+/** Звук, невозможный с выбранным видео, уступает AAC того же языка. */
+export function withPossibleAudio(ladder: Ladder, sel: Selection, avoid: Avoid = NOTHING): Selection {
+  const current = findAudio(ladder, sel.audio);
+  const rows = audioFor(ladder, sel);
+  if (!current || rows.includes(current)) return sel;
+  const same = rows.filter((a) => languageOf(a) === languageOf(current));
+  const next = same.find((a) => !avoid.has(a.format_id)) ?? same[0];
+  return { ...sel, audio: next.format_id };
+}
+
 /** Другое качество (список в заголовке VIDEO); включает группу видео. null — ничего не меняется. */
 export function withQuality(ladder: Ladder, sel: Selection, index: number, avoid: Avoid = NOTHING): Selection | null {
   const row = ladder.video[index];
@@ -123,19 +147,14 @@ export function withQuality(ladder: Ladder, sel: Selection, index: number, avoid
 
 /**
  * Кодек выбранного качества — выбор человека: его держит и другое качество. H.264 заодно
- * берёт AAC: с Opus вышел бы .mkv; конвертации, как и H.264, — тоже (другой звук движок всё
- * равно перекодирует, convert.rs). null — такого формата нет или он уже выбран.
+ * берёт AAC: с Opus вышел бы .mkv. null — такого формата нет или он уже выбран.
  */
 export function withVariant(ladder: Ladder, sel: Selection, id: string, avoid: Avoid = NOTHING): Selection | null {
   const variant = findVariant(ladder, id)?.variant;
   if (!variant || (sel.videoOn && sel.video === id && sel.codecPref === variant.codec)) return null;
-  const aac = variant.codec === "h264" || variant.source ? aacFor(ladder, findAudio(ladder, sel.audio), avoid) : null;
+  const aac = variant.codec === "h264" ? aacFor(ladder, findAudio(ladder, sel.audio), avoid) : null;
   return { ...sel, video: id, codecPref: variant.codec, videoOn: true, audio: aac?.format_id ?? sel.audio };
 }
-
-/** «und» (ISO 639 — язык не определён): дорожки без языка рядом с названными — своей группой */
-export const UNDETERMINED = "und";
-const languageOf = (row: AudioRow) => row.language ?? UNDETERMINED;
 
 /** Языки звука для списка в заголовке AUDIO, оригинал первым; назван один — списка нет (пусто). */
 export function audioLanguages(rows: AudioRow[]): { code: string; original: boolean }[] {
@@ -168,7 +187,8 @@ export function visibleAudio(
 
 /** Другой язык звука — та же ступень битрейта, что была выбрана (лучшая → лучшая). */
 export function withLanguage(ladder: Ladder, sel: Selection, code: string): Selection | null {
-  const same = (l: string) => ladder.audio.filter((r) => languageOf(r) === l);
+  const possible = audioFor(ladder, sel);
+  const same = (l: string) => possible.filter((r) => languageOf(r) === l);
   const current = findAudio(ladder, sel.audio);
   const rank = current ? same(languageOf(current)).indexOf(current) : 0;
   const next = same(code);

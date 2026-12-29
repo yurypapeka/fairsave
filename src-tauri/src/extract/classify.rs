@@ -462,7 +462,8 @@ mod tests {
     #[test]
     fn действие_по_классу() {
         let cases: Vec<(Failure, Recovery)> = vec![
-            (Failure::BotCheck, Recovery::RetryAfter { seconds: 1800 }),
+            (Failure::Captcha, Recovery::RetryAfter { seconds: 1800 }),
+            (Failure::BotCheck, Recovery::RetryNow),
             (Failure::RateLimited, Recovery::RetryAfter { seconds: 600 }),
             (Failure::Drm, Recovery::Impossible),
             (Failure::ExtractorOutdated, Recovery::UpdateExtractor),

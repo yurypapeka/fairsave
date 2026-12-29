@@ -17,6 +17,7 @@ import { assertNever } from "../lib/exhaustive";
 import { type DefaultChoice, type LastChoice, isCodecChoice } from "../lib/settings";
 import {
   type Selection,
+  audioFor,
   downloadId,
   findAudio,
   findVariant,
@@ -29,6 +30,7 @@ import {
   selectionFromPreset,
   sideOf,
   withLanguage,
+  withPossibleAudio,
   withQuality,
   withVariant,
 } from "./selection";
@@ -89,7 +91,12 @@ export function makeForm(args: {
     moreAudio: false,
     drmFailed,
   };
-  return restore ? restored(form, restore) : form;
+  return possible(restore ? restored(form, restore) : form);
+}
+
+/** Каким бы путём ни сменился выбор, звук — из возможных с этим видео. */
+function possible(form: Form): Form {
+  return { ...form, sel: withPossibleAudio(form.ladder, form.sel, new Set(form.drmFailed)) };
 }
 
 /** Прежний выбор — то, что у ролика ещё есть. */
@@ -146,14 +153,18 @@ export type FormEdit =
 export function applyFormEdit(form: Form, edit: FormEdit): Form | null {
   const { sel, ladder, media } = form;
   const avoid = new Set(form.drmFailed);
-  const select = (next: Selection | null) => next && { ...form, sel: next };
+  const select = (next: Selection | null) => next && possible({ ...form, sel: next });
   switch (edit.type) {
     case "select_quality":
       return select(withQuality(ladder, sel, edit.index, avoid));
     case "select_variant":
       return select(withVariant(ladder, sel, edit.formatId, avoid));
     case "select_audio":
-      return select(findAudio(ladder, edit.formatId) && { ...sel, audio: edit.formatId, audioOn: true });
+      return select(
+        audioFor(ladder, sel).some((a) => a.format_id === edit.formatId)
+          ? { ...sel, audio: edit.formatId, audioOn: true }
+          : null,
+      );
     case "select_language":
       return select(withLanguage(ladder, sel, edit.code));
     case "toggle_video": {
@@ -202,7 +213,7 @@ export function withDrmFailure(form: Form, request: Pick<DownloadRequest, "video
   const id = request.video ?? request.audio;
   if (!id) return form;
   const failed = new Set([...form.drmFailed, id]);
-  return { ...form, drmFailed: [...failed], sel: pastDrm(form.ladder, form.sel, request, failed) };
+  return possible({ ...form, drmFailed: [...failed], sel: pastDrm(form.ladder, form.sel, request, failed) });
 }
 
 export interface Tracks {

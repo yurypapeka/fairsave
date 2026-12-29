@@ -4,10 +4,11 @@ import type { ProbeResponse } from "../lib/contract";
 import probeHls4k from "../lib/fixtures/probe-hls-h264-4k.json";
 import { FIXTURES } from "../lib/mock";
 import type { LastChoice } from "../lib/settings";
-import { type FormEdit, applyFormEdit, lastChoiceOf } from "./form";
+import { type Form, type FormEdit, applyFormEdit, lastChoiceOf, makeForm } from "./form";
 import {
   type Selection,
   UNDETERMINED,
+  audioFor,
   audioLanguages,
   findVariant,
   isBestAvailable,
@@ -20,6 +21,16 @@ import {
 import { edited, formFrom } from "./testkit";
 
 type Ok = Extract<ProbeResponse, { status: "ok" }>;
+
+const last = (patch: Partial<LastChoice> = {}): LastChoice => ({
+  videoOn: true,
+  audioOn: true,
+  side: 720,
+  codec: "h264",
+  audioCodec: "aac",
+  audioBitrate: 129,
+  ...patch,
+});
 
 describe("пресеты", () => {
   it.each<[string, Ok, "max_quality" | "compact", Partial<Selection>]>([
@@ -133,9 +144,41 @@ describe("сначала качество, потом кодек", () => {
     expect(form.sel.codecPref).toBe("hevc");
     expect(edited(form, q(1)).sel.video).toBe("hevc:308");
     expect(edited(form, q(1), q(2)).sel.video).toBe(ladder.video[2].variants[0].format_id);
-    // Конвертация, как и H.264, берёт AAC: Opus в .mp4 пришлось бы перекодировать
-    const opus = edited(formFrom(FIXTURES.bbbHevc), { type: "select_audio", formatId: "250" });
-    expect(edited(opus, v("hevc:315")).sel.audio).toBe("258");
+  });
+
+  it("с конвертацией — только AAC, каким бы путём её ни выбрали", () => {
+    const fx = FIXTURES.bbbHevc;
+    const opus = edited(formFrom(fx), { type: "select_audio", formatId: "250" });
+    const codecs = (f: Form) => new Set(audioFor(f.ladder, f.sel).map((a) => a.codec));
+    expect(codecs(opus)).toEqual(new Set(["aac", "opus"]));
+
+    const hevc = edited(opus, v("hevc:315"));
+    expect([codecs(hevc), hevc.sel.audio]).toEqual([new Set(["aac"]), "258"]);
+    expect(applyFormEdit(hevc, { type: "select_audio", formatId: "250" })).toBeNull();
+
+    // Без видео Opus возможен; видео вернулось — снова AAC
+    const alone = edited(hevc, { type: "toggle_video", on: false }, { type: "select_audio", formatId: "250" });
+    expect(alone.sel.audio).toBe("250");
+    expect(edited(alone, { type: "toggle_video", on: true }).sel.audio).toBe("258");
+
+    // 1080p со своим кодеком и Opus → качество, где держится выбранный HEVC
+    const back = edited(hevc, q(2), { type: "select_audio", formatId: "250" }, q(1));
+    expect(back.sel).toMatchObject({ video: "hevc:308", audio: "258" });
+
+    const remembered = last({ side: 2160, codec: "hevc", audioCodec: "opus", audioBitrate: 70 });
+    const { ladder, media, presets } = fx;
+    const form = makeForm({ probeId: "p", media, ladder, presets, preset: "last", last: remembered });
+    expect(form.sel).toMatchObject({ video: "hevc:315", audio: "258" });
+  });
+
+  it("у языка нет AAC — его дорожки остаются", () => {
+    const { ladder, sel } = edited(formFrom(FIXTURES.bbbHevc), v("hevc:315"));
+    const audio = [
+      ...ladder.audio,
+      { ...ladder.audio.find((a) => a.codec === "opus")!, format_id: "de", language: "de" },
+    ];
+    const ids = audioFor({ ...ladder, audio }, sel).map((a) => a.format_id);
+    expect(ids).toEqual(["258", "256", "140", "de"]);
   });
 });
 
@@ -180,16 +223,6 @@ describe("звук: языки и строки", () => {
 });
 
 describe("«Как в прошлый раз»", () => {
-  const last = (patch: Partial<LastChoice> = {}): LastChoice => ({
-    videoOn: true,
-    audioOn: true,
-    side: 720,
-    codec: "h264",
-    audioCodec: "aac",
-    audioBitrate: 129,
-    ...patch,
-  });
-
   it.each<[string, Ok, LastChoice, Partial<Selection>]>([
     [
       "та же высота и кодек, звук того же кодека: 720p H.264 + AAC",

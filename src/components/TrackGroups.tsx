@@ -7,7 +7,7 @@ import { useFmt } from "../lib/format";
 import { audioRowView, bestAvailableHint, videoRowView } from "../lib/labels";
 import { useI18n } from "../i18n";
 import { type Form, groupLocked } from "../state/form";
-import { downloadId, findVariant, visibleAudio } from "../state/selection";
+import { audioFor, downloadId, findVariant, visibleAudio } from "../state/selection";
 import type { Actions } from "../state/store";
 import { trimShare } from "../state/trim";
 import { AiBadge, ConvertBadge, PlainBadge } from "./Badges";
@@ -110,7 +110,7 @@ export function AudioGroup({ form, actions }: { form: Form; actions: Actions }) 
   const fmt = useFmt();
   const { t } = fmt;
   const { sel } = form;
-  const all = form.ladder.audio;
+  const all = audioFor(form.ladder, sel);
   const { language, rows, hidden } = visibleAudio(all, sel.audio, form.moreAudio);
   const share = trimShare(form.trim, form.media.duration);
 

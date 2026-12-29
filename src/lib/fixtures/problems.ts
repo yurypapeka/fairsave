@@ -86,7 +86,7 @@ export const PROBLEMS: Record<FailureKind, Problem> = {
   login_required: p({ kind: "login_required" }, { action: "provide_cookies" }, line.vimeoLogin),
   captcha: p({ kind: "captcha" }, { action: "retry_after", seconds: 1800 }),
   rate_limited: p({ kind: "rate_limited" }, { action: "retry_after", seconds: 600 }, line.rateLimited),
-  bot_check: p({ kind: "bot_check" }, { action: "retry_after", seconds: 1800 }, line.bot),
+  bot_check: p({ kind: "bot_check" }, { action: "retry_now" }, line.bot),
   sabr_only: p({ kind: "sabr_only" }, { action: "enable_po_token" }, line.sabr, [
     {
       action: "not_possible",
