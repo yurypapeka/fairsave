@@ -52,6 +52,7 @@
         "languages": ["English", "Russian"],
         "installerIcon": "icons/icon.ico",
         "uninstallerIcon": "icons/icon.ico",
+        "sidebarImage": "windows/sidebar.bmp",
         "installerHooks": "windows/hooks.nsh"
       }
     },
